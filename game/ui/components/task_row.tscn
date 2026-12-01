@@ -12,7 +12,6 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 theme_type_variation = &"HeadingLabel"
-theme_override_colors/font_color = Color(0.0588235, 0.423529, 0.741176, 1)
 theme_override_font_sizes/font_size = 30
 text = "01"
 vertical_alignment = 1
@@ -33,7 +32,7 @@ text = "Task title"
 [node name="DescriptionLabel" type="Label" parent="Details"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_type_variation = &"SecondaryLabel"
 theme_override_font_sizes/font_size = 28
 text = "Task description."
 autowrap_mode = 3
@@ -53,7 +52,7 @@ text = "Not started"
 [node name="BestLabel" type="Label" parent="Status"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_type_variation = &"SecondaryLabel"
 theme_override_font_sizes/font_size = 24
 text = ""
 
@@ -63,3 +62,8 @@ custom_minimum_size = Vector2(150, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Open"
+
+[node name="RightPadding" type="Control" parent="."]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+mouse_filter = 2

@@ -1,69 +1,11 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://game/tasks/task_04_url/play.gd" id="1_play"]
 [ext_resource type="Theme" path="res://game/ui/themes/desktop_theme.tres" id="2_theme"]
 [ext_resource type="Texture2D" path="res://ASSETS/NEW ASSETS/icons/ffffff/transparent/1x1/delapouite/wireframe-globe.png" id="3_icon"]
 
-[sub_resource type="StyleBoxFlat" id="AddressBar"]
-content_margin_left = 16.0
-content_margin_top = 10.0
-content_margin_right = 16.0
-content_margin_bottom = 10.0
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.784314, 0.776471, 0.768627, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="PageField"]
-content_margin_left = 16.0
-content_margin_top = 12.0
-content_margin_right = 16.0
-content_margin_bottom = 12.0
-bg_color = Color(0.976471, 0.976471, 0.976471, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.784314, 0.776471, 0.768627, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="TaskbarPanel"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.952941, 0.94902, 0.945098, 1)
-border_width_top = 1
-border_color = Color(0.784314, 0.776471, 0.768627, 1)
-
-[sub_resource type="StyleBoxFlat" id="DialogPanel"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.784314, 0.776471, 0.768627, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-shadow_color = Color(0, 0, 0, 0.2)
-shadow_size = 16
-shadow_offset = Vector2(0, 8)
-
+[ext_resource type="PackedScene" path="res://game/ui/components/desktop_wallpaper.tscn" id="9_wallpaper"]
+[ext_resource type="Script" path="res://game/ui/components/theme_accent_icon.gd" id="20_accent"]
 [node name="UrlChallenge" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -82,6 +24,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.905882, 0.894118, 0.862745, 1)
+
+
+[node name="Wallpaper" parent="." instance=ExtResource("9_wallpaper")]
+layout_mode = 1
 
 [node name="SafeArea" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -124,7 +70,7 @@ layout_mode = 2
 theme_override_constants/separation = 14
 
 [node name="BrowserIcon" type="TextureRect" parent="SafeArea/Layout/BrowserWindow/WindowLayout/TitleBar/TitleMargin/TitleRow"]
-modulate = Color(0.0588235, 0.423529, 0.741176, 1)
+script = ExtResource("20_accent")
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture = ExtResource("3_icon")
@@ -141,7 +87,7 @@ text = "Sign in – Google Accounts"
 vertical_alignment = 1
 
 [node name="DesktopButton" type="Button" parent="SafeArea/Layout/BrowserWindow/WindowLayout/TitleBar/TitleMargin/TitleRow"]
-custom_minimum_size = Vector2(160, 56)
+custom_minimum_size = Vector2(160, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Desktop"
@@ -156,7 +102,7 @@ theme_override_constants/margin_bottom = 12
 [node name="AddressBar" type="PanelContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout/AddressBarMargin"]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
-theme_override_styles/panel = SubResource("AddressBar")
+theme_type_variation = &"AddressBarPanel"
 
 [node name="AddressMargin" type="MarginContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout/AddressBarMargin/AddressBar"]
 layout_mode = 2
@@ -176,7 +122,7 @@ vertical_alignment = 1
 [node name="PageArea" type="PanelContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("AddressBar")
+theme_type_variation = &"AddressBarPanel"
 
 [node name="PageCenter" type="CenterContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout/PageArea"]
 layout_mode = 2
@@ -188,7 +134,7 @@ theme_override_constants/separation = 16
 alignment = 1
 
 [node name="PageLogo" type="TextureRect" parent="SafeArea/Layout/BrowserWindow/WindowLayout/PageArea/PageCenter/SignIn"]
-modulate = Color(0.0588235, 0.423529, 0.741176, 1)
+script = ExtResource("20_accent")
 custom_minimum_size = Vector2(56, 56)
 layout_mode = 2
 texture = ExtResource("3_icon")
@@ -205,7 +151,7 @@ horizontal_alignment = 1
 [node name="EmailField" type="PanelContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout/PageArea/PageCenter/SignIn"]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
-theme_override_styles/panel = SubResource("PageField")
+theme_type_variation = &"PageFieldPanel"
 
 [node name="EmailFieldMargin" type="MarginContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout/PageArea/PageCenter/SignIn/EmailField"]
 layout_mode = 2
@@ -216,7 +162,7 @@ theme_override_constants/margin_bottom = 12
 
 [node name="EmailFieldLabel" type="Label" parent="SafeArea/Layout/BrowserWindow/WindowLayout/PageArea/PageCenter/SignIn/EmailField/EmailFieldMargin"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_type_variation = &"SecondaryLabel"
 theme_override_font_sizes/font_size = 28
 text = "name@company.com"
 vertical_alignment = 1
@@ -267,7 +213,7 @@ text = "Phishing"
 [node name="Taskbar" type="PanelContainer" parent="SafeArea/Layout"]
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
-theme_override_styles/panel = SubResource("TaskbarPanel")
+theme_type_variation = &"ChromePanel"
 
 [node name="TaskbarMargin" type="MarginContainer" parent="SafeArea/Layout/Taskbar"]
 layout_mode = 2
@@ -282,7 +228,7 @@ theme_override_constants/separation = 24
 
 [node name="WorkstationLabel" type="Label" parent="SafeArea/Layout/Taskbar/TaskbarMargin/TaskbarRow"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_type_variation = &"SecondaryLabel"
 theme_override_font_sizes/font_size = 24
 text = "ANZUELO Workstation"
 vertical_alignment = 1
@@ -295,7 +241,7 @@ mouse_filter = 2
 [node name="CaseLabel" type="Label" parent="SafeArea/Layout/Taskbar/TaskbarMargin/TaskbarRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_type_variation = &"SecondaryLabel"
 theme_override_font_sizes/font_size = 24
 text = "Case 1 of 5"
 vertical_alignment = 1
@@ -303,7 +249,7 @@ vertical_alignment = 1
 [node name="CreditsLabel" type="Label" parent="SafeArea/Layout/Taskbar/TaskbarMargin/TaskbarRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_type_variation = &"SecondaryLabel"
 theme_override_font_sizes/font_size = 24
 text = "Credits 0"
 vertical_alignment = 1
@@ -336,9 +282,10 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Dialog" type="PanelContainer" parent="FeedbackOverlay/DialogCenter"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(1120, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("DialogPanel")
+theme_type_variation = &"DialogPanel"
 
 [node name="DialogLayout" type="VBoxContainer" parent="FeedbackOverlay/DialogCenter/Dialog"]
 layout_mode = 2
@@ -357,6 +304,7 @@ theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 10
 
 [node name="DialogTitle" type="Label" parent="FeedbackOverlay/DialogCenter/Dialog/DialogLayout/DialogTitleBar/DialogTitleMargin"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"HeadingLabel"
 theme_override_font_sizes/font_size = 30
@@ -390,7 +338,7 @@ autowrap_mode = 3
 [node name="ClueLabel" type="Label" parent="FeedbackOverlay/DialogCenter/Dialog/DialogLayout/DialogBodyMargin/DialogBody"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_type_variation = &"SecondaryLabel"
 theme_override_font_sizes/font_size = 28
 autowrap_mode = 3
 

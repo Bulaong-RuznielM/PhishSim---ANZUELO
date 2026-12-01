@@ -1,9 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://36cck8vjhq2g"]
+[gd_scene load_steps=5 format=3 uid="uid://36cck8vjhq2g"]
 
 [ext_resource type="Script" path="res://game/menu/menu.gd" id="1_menu"]
 [ext_resource type="Theme" path="res://game/ui/themes/desktop_theme.tres" id="2_theme"]
 [ext_resource type="PackedScene" path="res://game/ui/components/desktop_taskbar.tscn" id="3_taskbar"]
 
+[ext_resource type="PackedScene" path="res://game/ui/components/desktop_wallpaper.tscn" id="9_wallpaper"]
 [node name="Menu" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -22,6 +23,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.905882, 0.894118, 0.862745, 1)
+
+
+[node name="Wallpaper" parent="." instance=ExtResource("9_wallpaper")]
+layout_mode = 1
 
 [node name="SafeArea" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -84,9 +89,17 @@ theme_override_constants/separation = 28
 [node name="Wordmark" type="Label" parent="SafeArea/Layout/MenuArea/MenuWindow/WindowLayout/ContentMargin/Content"]
 layout_mode = 2
 theme_type_variation = &"HeadingLabel"
-theme_override_font_sizes/font_size = 64
-text = "PhishSim"
+theme_override_font_sizes/font_size = 48
+text = "Welcome"
 horizontal_alignment = 1
+
+[node name="Intro" type="Label" parent="SafeArea/Layout/MenuArea/MenuWindow/WindowLayout/ContentMargin/Content"]
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+theme_override_font_sizes/font_size = 28
+text = "A safe place to practise spotting phishing. Start with the story, then try the tasks."
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Rule" type="HSeparator" parent="SafeArea/Layout/MenuArea/MenuWindow/WindowLayout/ContentMargin/Content"]
 layout_mode = 2

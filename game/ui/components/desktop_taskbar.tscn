@@ -1,19 +1,10 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://game/ui/components/desktop_taskbar.gd" id="1_taskbar"]
 
-[sub_resource type="StyleBoxFlat" id="TaskbarPanel"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.952941, 0.94902, 0.945098, 1)
-border_width_top = 1
-border_color = Color(0.784314, 0.776471, 0.768627, 1)
-
 [node name="DesktopTaskbar" type="PanelContainer"]
 custom_minimum_size = Vector2(0, 104)
-theme_override_styles/panel = SubResource("TaskbarPanel")
+theme_type_variation = &"TaskbarPanel"
 script = ExtResource("1_taskbar")
 
 [node name="Margin" type="MarginContainer" parent="."]
@@ -26,6 +17,14 @@ theme_override_constants/margin_bottom = 8
 [node name="Row" type="HBoxContainer" parent="Margin"]
 layout_mode = 2
 theme_override_constants/separation = 8
+
+[node name="Brand" type="Label" parent="Margin/Row"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 26
+text = "PhishSim"
+vertical_alignment = 1
 
 [node name="NavGroup" type="HBoxContainer" parent="Margin/Row"]
 unique_name_in_owner = true
@@ -69,7 +68,7 @@ mouse_filter = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_type_variation = &"SecondaryLabel"
 theme_override_font_sizes/font_size = 24
 text = "10:42"
 horizontal_alignment = 2
@@ -79,7 +78,7 @@ vertical_alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_type_variation = &"SecondaryLabel"
 theme_override_font_sizes/font_size = 24
 text = "Credits 0"
 horizontal_alignment = 2

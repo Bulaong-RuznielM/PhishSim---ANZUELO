@@ -6,6 +6,7 @@ const SCENES := [
 	"res://game/tasks/task_screen.tscn",
 	"res://game/settings/settings.tscn",
 	"res://game/upgrades/upgrades.tscn",
+	"res://game/training/training.tscn",
 	"res://game/story/story_01.tscn",
 	"res://game/story/story_07.tscn",
 	"res://game/tutorial/tutorial_01_intro.tscn",
@@ -36,7 +37,60 @@ func _run() -> void:
 	if menu.find_child("PlayButton", true, false) == null:
 		printerr("FAIL: main menu has no Start button")
 		failures += 1
+	var game_state := root.get_node("/root/GameState")
+	if game_state.settings_return_scene != "res://game/menu/menu.tscn":
+		printerr("FAIL: menu did not set the settings return scene")
+		failures += 1
 	menu.free()
+
+	var theme_manager := root.get_node("/root/ThemeManager")
+	if theme_manager.current_theme() == null:
+		printerr("FAIL: theme manager has no active theme")
+		failures += 1
+
+	var hub := (load("res://game/hub/hub.tscn") as PackedScene).instantiate()
+	root.add_child(hub)
+	await process_frame
+	if hub.get_node_or_null("%TaskProgress") == null:
+		printerr("FAIL: hub has no task progress bar")
+		failures += 1
+	if hub.get_node_or_null("%ProgressTitle") == null:
+		printerr("FAIL: hub has no progress title")
+		failures += 1
+	hub.free()
+
+	var settings := (load("res://game/settings/settings.tscn") as PackedScene).instantiate()
+	root.add_child(settings)
+	await process_frame
+	if settings.find_child("DarkModeButton", true, false) == null:
+		printerr("FAIL: settings has no dark-mode button")
+		failures += 1
+	if settings.find_child("LightModeButton", true, false) == null:
+		printerr("FAIL: settings has no light-mode button")
+		failures += 1
+	settings.free()
+
+	game_state.settings_return_scene = "res://game/menu/menu.tscn"
+	var pregame_settings := (load("res://game/settings/settings.tscn") as PackedScene).instantiate()
+	root.add_child(pregame_settings)
+	await process_frame
+	var pregame_nav := pregame_settings.find_child("NavGroup", true, false) as Control
+	if pregame_nav != null and pregame_nav.visible:
+		printerr("FAIL: settings opened from the menu exposes in-game navigation")
+		failures += 1
+	pregame_settings.free()
+	game_state.settings_return_scene = "res://game/hub/hub.tscn"
+
+	var training := (load("res://game/training/training.tscn") as PackedScene).instantiate()
+	root.add_child(training)
+	await process_frame
+	if training.find_child("StoryButton", true, false) == null:
+		printerr("FAIL: training has no story button")
+		failures += 1
+	if training.find_child("TutorialButton", true, false) == null:
+		printerr("FAIL: training has no tutorial button")
+		failures += 1
+	training.free()
 
 	var tasks := (load("res://game/tasks/task_screen.tscn") as PackedScene).instantiate()
 	root.add_child(tasks)

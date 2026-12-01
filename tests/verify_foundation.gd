@@ -10,6 +10,7 @@ const ACTIVE_SCENES := [
 	"res://game/tasks/task_screen.tscn",
 	"res://game/settings/settings.tscn",
 	"res://game/upgrades/upgrades.tscn",
+	"res://game/training/training.tscn",
 	"res://game/story/story_01.tscn",
 	"res://game/story/story_02.tscn",
 	"res://game/story/story_03.tscn",
@@ -56,7 +57,7 @@ func _run() -> void:
 		printerr("FAIL: VSync is not enabled in project settings")
 		failures += 1
 
-	for autoload_name: String in ["GameState", "DisplayManager", "AudioPlayer"]:
+	for autoload_name: String in ["GameState", "ThemeManager", "DisplayManager", "AudioPlayer"]:
 		var autoload_value: Variant = ProjectSettings.get_setting("autoload/%s" % autoload_name)
 		if autoload_value == null or String(autoload_value).is_empty():
 			printerr("FAIL: missing autoload %s" % autoload_name)

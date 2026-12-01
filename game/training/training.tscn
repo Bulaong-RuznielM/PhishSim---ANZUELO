@@ -1,0 +1,139 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/training/training.gd" id="1_training"]
+[ext_resource type="Theme" path="res://game/ui/themes/desktop_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://game/ui/components/desktop_taskbar.tscn" id="3_taskbar"]
+[ext_resource type="PackedScene" path="res://game/ui/components/desktop_wallpaper.tscn" id="4_wallpaper"]
+
+[node name="Training" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_training")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.905882, 0.894118, 0.862745, 1)
+
+[node name="Wallpaper" parent="." instance=ExtResource("4_wallpaper")]
+layout_mode = 1
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 16
+
+[node name="Layout" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Center" type="CenterContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Window" type="PanelContainer" parent="SafeArea/Layout/Center"]
+custom_minimum_size = Vector2(980, 0)
+layout_mode = 2
+
+[node name="WindowLayout" type="VBoxContainer" parent="SafeArea/Layout/Center/Window"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleBar" type="PanelContainer" parent="SafeArea/Layout/Center/Window/WindowLayout"]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+theme_type_variation = &"ChromePanel"
+
+[node name="TitleMargin" type="MarginContainer" parent="SafeArea/Layout/Center/Window/WindowLayout/TitleBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="TitleRow" type="HBoxContainer" parent="SafeArea/Layout/Center/Window/WindowLayout/TitleBar/TitleMargin"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="SafeArea/Layout/Center/Window/WindowLayout/TitleBar/TitleMargin/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 30
+text = "Training"
+vertical_alignment = 1
+
+[node name="ContentMargin" type="MarginContainer" parent="SafeArea/Layout/Center/Window/WindowLayout"]
+layout_mode = 2
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 32
+
+[node name="Content" type="VBoxContainer" parent="SafeArea/Layout/Center/Window/WindowLayout/ContentMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StoryButton" type="Button" parent="SafeArea/Layout/Center/Window/WindowLayout/ContentMargin/Content"]
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Watch story"
+
+[node name="StoryDescription" type="Label" parent="SafeArea/Layout/Center/Window/WindowLayout/ContentMargin/Content"]
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+theme_override_font_sizes/font_size = 26
+text = "Seven illustrated slides that introduce the simulation."
+autowrap_mode = 3
+
+[node name="TutorialButton" type="Button" parent="SafeArea/Layout/Center/Window/WindowLayout/ContentMargin/Content"]
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Replay tutorial"
+
+[node name="TutorialDescription" type="Label" parent="SafeArea/Layout/Center/Window/WindowLayout/ContentMargin/Content"]
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+theme_override_font_sizes/font_size = 26
+text = "A five-step tour of the desktop and the main tools."
+autowrap_mode = 3
+
+[node name="Footer" type="HBoxContainer" parent="SafeArea/Layout/Center/Window/WindowLayout/ContentMargin/Content"]
+layout_mode = 2
+
+[node name="FooterSpacer" type="Control" parent="SafeArea/Layout/Center/Window/WindowLayout/ContentMargin/Content/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="BackButton" type="Button" parent="SafeArea/Layout/Center/Window/WindowLayout/ContentMargin/Content/Footer"]
+custom_minimum_size = Vector2(260, 88)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 30
+text = "Back to desktop"
+
+[node name="Taskbar" parent="SafeArea/Layout" instance=ExtResource("3_taskbar")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[connection signal="pressed" from="SafeArea/Layout/Center/Window/WindowLayout/ContentMargin/Content/StoryButton" to="." method="_on_story_pressed"]
+[connection signal="pressed" from="SafeArea/Layout/Center/Window/WindowLayout/ContentMargin/Content/TutorialButton" to="." method="_on_tutorial_pressed"]
+[connection signal="pressed" from="SafeArea/Layout/Center/Window/WindowLayout/ContentMargin/Content/Footer/BackButton" to="." method="_on_desktop_pressed"]

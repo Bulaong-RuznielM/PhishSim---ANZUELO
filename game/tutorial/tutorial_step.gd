@@ -29,7 +29,29 @@ func _ready() -> void:
 	next_button.text = "Open Tasks" if is_final else "Next"
 	next_button.pressed.connect(_on_next_pressed)
 	skip_button.pressed.connect(_on_skip_pressed)
+	ThemeManager.mode_changed.connect(_on_theme_changed)
+	get_viewport().size_changed.connect(_position_highlight)
+	_style_highlight()
 	await get_tree().process_frame
+	_position_highlight()
+
+func _style_highlight() -> void:
+	var accent := ThemeManager.accent_color()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(accent.r, accent.g, accent.b, 0.12)
+	style.border_width_left = 3
+	style.border_width_top = 3
+	style.border_width_right = 3
+	style.border_width_bottom = 3
+	style.border_color = accent
+	style.corner_radius_top_left = 10
+	style.corner_radius_top_right = 10
+	style.corner_radius_bottom_right = 10
+	style.corner_radius_bottom_left = 10
+	highlight.add_theme_stylebox_override("panel", style)
+
+func _on_theme_changed(_mode: String) -> void:
+	_style_highlight()
 	_position_highlight()
 
 func _position_highlight() -> void:

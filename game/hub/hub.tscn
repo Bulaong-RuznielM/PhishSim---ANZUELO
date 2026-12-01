@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://0r27r2r5msub"]
+[gd_scene load_steps=9 format=3 uid="uid://0r27r2r5msub"]
 
 [ext_resource type="Script" path="res://game/hub/hub.gd" id="1_hub"]
 [ext_resource type="Theme" path="res://game/ui/themes/desktop_theme.tres" id="2_theme"]
@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" path="res://ASSETS/NEW ASSETS/icons/ffffff/transparent/1x1/delapouite/id-card.png" id="4_tasks"]
 [ext_resource type="Texture2D" path="res://ASSETS/NEW ASSETS/icons/ffffff/transparent/1x1/delapouite/open-folder.png" id="5_upgrades"]
 [ext_resource type="Texture2D" path="res://ASSETS/NEW ASSETS/icons/ffffff/transparent/1x1/delapouite/settings-knobs.png" id="6_settings"]
+[ext_resource type="Texture2D" path="res://ASSETS/NEW ASSETS/icons/ffffff/transparent/1x1/lorc/open-book.png" id="7_training"]
+[ext_resource type="PackedScene" path="res://game/ui/components/desktop_wallpaper.tscn" id="9_wallpaper"]
 
 [node name="Hub" type="Control"]
 layout_mode = 3
@@ -26,6 +28,9 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.905882, 0.894118, 0.862745, 1)
 
+[node name="Wallpaper" parent="." instance=ExtResource("9_wallpaper")]
+layout_mode = 1
+
 [node name="SafeArea" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -42,28 +47,27 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="DesktopArea" type="Control" parent="SafeArea/Layout"]
+[node name="DesktopArea" type="HBoxContainer" parent="SafeArea/Layout"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 56
 
 [node name="IconColumn" type="VBoxContainer" parent="SafeArea/Layout/DesktopArea"]
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 260.0
-offset_bottom = 720.0
-theme_override_constants/separation = 32
+custom_minimum_size = Vector2(188, 0)
+layout_mode = 2
+theme_override_constants/separation = 24
 
 [node name="TasksApp" type="VBoxContainer" parent="SafeArea/Layout/DesktopArea/IconColumn"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="TasksButton" type="TextureButton" parent="SafeArea/Layout/DesktopArea/IconColumn/TasksApp"]
-modulate = Color(0.0588235, 0.423529, 0.741176, 1)
-custom_minimum_size = Vector2(128, 128)
+[node name="TasksButton" type="Button" parent="SafeArea/Layout/DesktopArea/IconColumn/TasksApp"]
+custom_minimum_size = Vector2(152, 152)
 layout_mode = 2
-texture_normal = ExtResource("4_tasks")
-ignore_texture_size = true
-stretch_mode = 5
+theme_type_variation = &"IconTile"
+icon = ExtResource("4_tasks")
+expand_icon = true
+icon_max_width = 112
 
 [node name="Label" type="Label" parent="SafeArea/Layout/DesktopArea/IconColumn/TasksApp"]
 layout_mode = 2
@@ -75,13 +79,13 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="UpgradesButton" type="TextureButton" parent="SafeArea/Layout/DesktopArea/IconColumn/UpgradesApp"]
-modulate = Color(0.0588235, 0.423529, 0.741176, 1)
-custom_minimum_size = Vector2(128, 128)
+[node name="UpgradesButton" type="Button" parent="SafeArea/Layout/DesktopArea/IconColumn/UpgradesApp"]
+custom_minimum_size = Vector2(152, 152)
 layout_mode = 2
-texture_normal = ExtResource("5_upgrades")
-ignore_texture_size = true
-stretch_mode = 5
+theme_type_variation = &"IconTile"
+icon = ExtResource("5_upgrades")
+expand_icon = true
+icon_max_width = 112
 
 [node name="Label" type="Label" parent="SafeArea/Layout/DesktopArea/IconColumn/UpgradesApp"]
 layout_mode = 2
@@ -93,13 +97,13 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="SettingsButton" type="TextureButton" parent="SafeArea/Layout/DesktopArea/IconColumn/SettingsApp"]
-modulate = Color(0.0588235, 0.423529, 0.741176, 1)
-custom_minimum_size = Vector2(128, 128)
+[node name="SettingsButton" type="Button" parent="SafeArea/Layout/DesktopArea/IconColumn/SettingsApp"]
+custom_minimum_size = Vector2(152, 152)
 layout_mode = 2
-texture_normal = ExtResource("6_settings")
-ignore_texture_size = true
-stretch_mode = 5
+theme_type_variation = &"IconTile"
+icon = ExtResource("6_settings")
+expand_icon = true
+icon_max_width = 112
 
 [node name="Label" type="Label" parent="SafeArea/Layout/DesktopArea/IconColumn/SettingsApp"]
 layout_mode = 2
@@ -107,12 +111,125 @@ theme_override_font_sizes/font_size = 26
 text = "Settings"
 horizontal_alignment = 1
 
-[node name="HintLabel" type="Label" parent="SafeArea/Layout/DesktopArea/IconColumn"]
+[node name="TrainingApp" type="VBoxContainer" parent="SafeArea/Layout/DesktopArea/IconColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TrainingButton" type="Button" parent="SafeArea/Layout/DesktopArea/IconColumn/TrainingApp"]
+custom_minimum_size = Vector2(152, 152)
+layout_mode = 2
+theme_type_variation = &"IconTile"
+icon = ExtResource("7_training")
+expand_icon = true
+icon_max_width = 112
+
+[node name="Label" type="Label" parent="SafeArea/Layout/DesktopArea/IconColumn/TrainingApp"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Training"
+horizontal_alignment = 1
+
+[node name="DesktopWindowArea" type="CenterContainer" parent="SafeArea/Layout/DesktopArea"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TodayWindow" type="PanelContainer" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea"]
+custom_minimum_size = Vector2(940, 0)
+layout_mode = 2
+
+[node name="WindowLayout" type="VBoxContainer" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleBar" type="PanelContainer" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout"]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+theme_type_variation = &"ChromePanel"
+
+[node name="TitleMargin" type="MarginContainer" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout/TitleBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="TitleRow" type="HBoxContainer" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout/TitleBar/TitleMargin"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout/TitleBar/TitleMargin/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 30
+text = "Today"
+vertical_alignment = 1
+
+[node name="BodyMargin" type="MarginContainer" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout"]
+layout_mode = 2
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 44
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 40
+
+[node name="Body" type="VBoxContainer" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout/BodyMargin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ProgressTitle" type="Label" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout/BodyMargin/Body"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
-theme_override_font_sizes/font_size = 24
-text = "Open Tasks to begin."
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 44
+text = "0 of 4 tasks complete"
+
+[node name="TaskProgress" type="ProgressBar" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout/BodyMargin/Body"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+max_value = 4.0
+show_percentage = false
+
+[node name="BodyLabel" type="Label" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout/BodyMargin/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+theme_override_font_sizes/font_size = 30
+text = "Start with the first task, or revisit the training if you want a refresher."
+autowrap_mode = 3
+
+[node name="WindowButtons" type="HBoxContainer" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout/BodyMargin/Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="OpenTasksButton" type="Button" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout/BodyMargin/Body/WindowButtons"]
+custom_minimum_size = Vector2(280, 96)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 32
+text = "Open tasks"
+
+[node name="TrainingFooterButton" type="Button" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout/BodyMargin/Body/WindowButtons"]
+custom_minimum_size = Vector2(240, 96)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Training"
+
+[node name="TipPanel" type="PanelContainer" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout/BodyMargin/Body"]
+layout_mode = 2
+theme_type_variation = &"PageFieldPanel"
+
+[node name="TipMargin" type="MarginContainer" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout/BodyMargin/Body/TipPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="TipLabel" type="Label" parent="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout/BodyMargin/Body/TipPanel/TipMargin"]
+layout_mode = 2
+theme_type_variation = &"SecondaryLabel"
+theme_override_font_sizes/font_size = 26
+text = "Tip: check the registered domain, not just the padlock."
 autowrap_mode = 3
 
 [node name="Taskbar" parent="SafeArea/Layout" instance=ExtResource("3_taskbar")]
@@ -122,3 +239,6 @@ layout_mode = 2
 [connection signal="pressed" from="SafeArea/Layout/DesktopArea/IconColumn/TasksApp/TasksButton" to="." method="_on_tasks_pressed"]
 [connection signal="pressed" from="SafeArea/Layout/DesktopArea/IconColumn/UpgradesApp/UpgradesButton" to="." method="_on_upgrades_pressed"]
 [connection signal="pressed" from="SafeArea/Layout/DesktopArea/IconColumn/SettingsApp/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="SafeArea/Layout/DesktopArea/IconColumn/TrainingApp/TrainingButton" to="." method="_on_training_pressed"]
+[connection signal="pressed" from="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout/BodyMargin/Body/WindowButtons/OpenTasksButton" to="." method="_on_tasks_pressed"]
+[connection signal="pressed" from="SafeArea/Layout/DesktopArea/DesktopWindowArea/TodayWindow/WindowLayout/BodyMargin/Body/WindowButtons/TrainingFooterButton" to="." method="_on_training_pressed"]

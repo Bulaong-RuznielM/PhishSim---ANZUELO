@@ -1,9 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://dkntrq2rkak5n"]
+[gd_scene load_steps=5 format=3 uid="uid://dkntrq2rkak5n"]
 
 [ext_resource type="Script" path="res://game/settings/settings.gd" id="1_settings"]
 [ext_resource type="Theme" path="res://game/ui/themes/desktop_theme.tres" id="2_theme"]
 [ext_resource type="PackedScene" path="res://game/ui/components/desktop_taskbar.tscn" id="3_taskbar"]
 
+[ext_resource type="PackedScene" path="res://game/ui/components/desktop_wallpaper.tscn" id="9_wallpaper"]
 [node name="Settings" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -22,6 +23,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.905882, 0.894118, 0.862745, 1)
+
+
+[node name="Wallpaper" parent="." instance=ExtResource("9_wallpaper")]
+layout_mode = 1
 
 [node name="SafeArea" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -194,9 +199,12 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 28
 text = "VSync"
 
-[node name="VSyncCheck" type="CheckButton" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/DisplaySection/VSyncRow"]
+[node name="VSyncButton" type="Button" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/DisplaySection/VSyncRow"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 64)
 layout_mode = 2
+toggle_mode = true
+theme_override_font_sizes/font_size = 26
 text = "On"
 
 [node name="FrameRateRow" type="HBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/DisplaySection"]
@@ -210,11 +218,50 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 28
 text = "Frame limit"
 
-[node name="FrameRateOption" type="OptionButton" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/DisplaySection/FrameRateRow"]
+[node name="FrameRateButton" type="Button" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/DisplaySection/FrameRateRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
+text = "60 fps"
+
+[node name="DividerAppearance" type="HSeparator" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
+layout_mode = 2
+
+[node name="AppearanceSection" type="VBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AppearanceTitle" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AppearanceSection"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 32
+text = "Appearance"
+
+[node name="ModeRow" type="HBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AppearanceSection"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AppearanceSection/ModeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "Theme"
+
+[node name="DarkModeButton" type="Button" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AppearanceSection/ModeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Dark"
+
+[node name="LightModeButton" type="Button" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AppearanceSection/ModeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Light"
 
 [node name="Spacer" type="Control" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
 layout_mode = 2

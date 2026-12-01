@@ -28,7 +28,7 @@ The project targets **mobile landscape** at a 1920×1080 reference resolution.
 
 ## Development layout
 
-See [`docs/FOLDER_STRUCTURE.md`](docs/FOLDER_STRUCTURE.md), [`docs/UI_GUIDELINES.md`](docs/UI_GUIDELINES.md), and [`docs/SCREEN_TEARING.md`](docs/SCREEN_TEARING.md).
+See [`docs/GAME.md`](docs/GAME.md) first. It is the fast-start architecture and status guide. Also see [`docs/FOLDER_STRUCTURE.md`](docs/FOLDER_STRUCTURE.md), [`docs/UI_GUIDELINES.md`](docs/UI_GUIDELINES.md), and [`docs/SCREEN_TEARING.md`](docs/SCREEN_TEARING.md).
 
 Active screens live in `game/`. Assets remain in `ASSETS/`, `AUDIO/`, and `FONTS/`. Unfinished prototypes are quarantined in `game/legacy/` behind a `.gdignore`.
 
@@ -47,6 +47,9 @@ Select-String -Path godot_smoke.log -Pattern 'SCRIPT ERROR|ERROR:|Parse Error|Fa
 
 # Foundation regression check (main scene, autoloads, scene loading, GameState reset)
 & $env:GODOT_EXE --headless --path . --script res://tests/verify_foundation.gd
+
+# Settings-file integrity (audio, display, and appearance sections coexist)
+& $env:GODOT_EXE --headless --path . --script res://tests/verify_settings.gd
 
 # Task 4 data + interaction checks
 & $env:GODOT_EXE --headless --path . --script res://tests/verify_task_04.gd
@@ -71,8 +74,8 @@ The foundation cleanup has:
 - added working audio-volume persistence in the settings screen
 - quarantined unreachable prototypes in `game/legacy/`
 
-The menu, desktop hub, task selector, settings, upgrades, story viewer, and live tutorial tour now use the desktop theme and Atkinson Hyperlegible typography. The intro video has a Skip button, and display settings expose VSync and a frame limit.
+The menu, desktop hub, task selector, settings, upgrades, story viewer, training re-entry window, and live tutorial tour use the desktop theme and Atkinson Hyperlegible typography. Dark mode is the default; the Settings app switches to a fully designed light mode. The wallpaper is procedural and theme-aware. The intro video has a Skip button, and display settings expose VSync and a frame limit.
 
 Task 4 is a complete vertical slice: ten data-driven URL cases, immediate verdict feedback, a case report, credits, and a persisted best score.
 
-Tasks 1–3 still need their gameplay logic, scoring, progression, and UI rebuilt in later passes.
+Tasks 1–3 still need their gameplay logic, scoring, progression, and UI rebuilt in later passes. See `docs/GAME.md` for the current architecture and the next work.

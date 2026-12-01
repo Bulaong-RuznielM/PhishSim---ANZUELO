@@ -1,6 +1,6 @@
 extends Control
 
-const SETTINGS_PATH := "user://settings.cfg"
+const MENU_SCENE := "res://game/menu/menu.tscn"
 const BUSES := {
 	"master": "Master",
 	"music": "Music",
@@ -19,8 +19,10 @@ const FRAME_RATES := [30, 60, 120]
 @onready var master_value: Label = %MasterValue
 @onready var music_value: Label = %MusicValue
 @onready var sfx_value: Label = %SFXValue
-@onready var vsync_check: CheckButton = %VSyncCheck
-@onready var frame_rate_option: OptionButton = %FrameRateOption
+@onready var vsync_button: Button = %VSyncButton
+@onready var frame_rate_button: Button = %FrameRateButton
+@onready var dark_button: Button = %DarkModeButton
+@onready var light_button: Button = %LightModeButton
 @onready var taskbar: PanelContainer = %Taskbar
 
 var _values: Dictionary = DEFAULTS.duplicate()
@@ -37,14 +39,18 @@ func _ready() -> void:
 	master_slider.drag_ended.connect(_on_audio_drag_ended)
 	music_slider.drag_ended.connect(_on_audio_drag_ended)
 	sfx_slider.drag_ended.connect(_on_audio_drag_ended)
-	vsync_check.toggled.connect(_on_vsync_toggled)
-	frame_rate_option.item_selected.connect(_on_frame_rate_selected)
+	vsync_button.toggled.connect(_on_vsync_toggled)
+	frame_rate_button.pressed.connect(_on_frame_rate_pressed)
+	dark_button.pressed.connect(_on_dark_mode_pressed)
+	light_button.pressed.connect(_on_light_mode_pressed)
+	ThemeManager.mode_changed.connect(_on_theme_mode_changed)
 
 	taskbar.desktop_pressed.connect(_on_desktop_pressed)
 	taskbar.tasks_pressed.connect(_on_tasks_pressed)
 	taskbar.upgrades_pressed.connect(_on_upgrades_pressed)
 	taskbar.settings_pressed.connect(func() -> void: pass)
 	taskbar.set_active_app("settings")
+	taskbar.show_navigation = GameState.settings_return_scene != MENU_SCENE
 
 func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file(GameState.settings_return_scene)
@@ -59,18 +65,11 @@ func _on_upgrades_pressed() -> void:
 	get_tree().change_scene_to_file("res://game/upgrades/upgrades.tscn")
 
 func _load_audio() -> void:
-	var config := ConfigFile.new()
-	if config.load(SETTINGS_PATH) != OK:
-		return
 	for key: String in DEFAULTS:
-		_values[key] = clampf(float(config.get_value("audio", key, DEFAULTS[key])), 0.0, 1.0)
+		_values[key] = clampf(float(SettingsStore.get_value("audio", key, DEFAULTS[key])), 0.0, 1.0)
 
 func _save_audio() -> void:
-	var config := ConfigFile.new()
-	config.load(SETTINGS_PATH)
-	for key: String in DEFAULTS:
-		config.set_value("audio", key, _values[key])
-	config.save(SETTINGS_PATH)
+	SettingsStore.set_values("audio", _values)
 
 func _apply_audio() -> void:
 	for key: String in BUSES:
@@ -102,19 +101,32 @@ func _on_audio_drag_ended(_changed: bool) -> void:
 	_save_audio()
 
 func _setup_display_controls() -> void:
-	vsync_check.set_pressed_no_signal(DisplayManager.vsync_enabled)
-	vsync_check.text = "On" if DisplayManager.vsync_enabled else "Off"
-	frame_rate_option.clear()
-	for fps: int in FRAME_RATES:
-		frame_rate_option.add_item("%d fps" % fps)
-	var current_index := FRAME_RATES.find(DisplayManager.max_fps)
-	frame_rate_option.select(maxi(current_index, 0))
+	vsync_button.set_pressed_no_signal(DisplayManager.vsync_enabled)
+	vsync_button.text = "On" if DisplayManager.vsync_enabled else "Off"
+	frame_rate_button.text = "%d fps" % DisplayManager.max_fps
+	_update_mode_buttons()
 
 func _on_vsync_toggled(enabled: bool) -> void:
-	vsync_check.text = "On" if enabled else "Off"
+	vsync_button.text = "On" if enabled else "Off"
 	DisplayManager.set_vsync(enabled)
 
-func _on_frame_rate_selected(index: int) -> void:
-	if index < 0 or index >= FRAME_RATES.size():
-		return
+func _on_frame_rate_pressed() -> void:
+	var index := FRAME_RATES.find(DisplayManager.max_fps)
+	index = (index + 1) % FRAME_RATES.size()
 	DisplayManager.set_max_fps(FRAME_RATES[index])
+	frame_rate_button.text = "%d fps" % DisplayManager.max_fps
+
+func _on_dark_mode_pressed() -> void:
+	ThemeManager.set_mode("dark")
+	_update_mode_buttons()
+
+func _on_light_mode_pressed() -> void:
+	ThemeManager.set_mode("light")
+	_update_mode_buttons()
+
+func _on_theme_mode_changed(_mode: String) -> void:
+	_update_mode_buttons()
+
+func _update_mode_buttons() -> void:
+	dark_button.theme_type_variation = &"PrimaryButton" if ThemeManager.is_dark() else &""
+	light_button.theme_type_variation = &"PrimaryButton" if not ThemeManager.is_dark() else &""

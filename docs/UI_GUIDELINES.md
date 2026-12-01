@@ -4,8 +4,9 @@ PhishSim is an ordinary office workstation that happens to be a game. The deskto
 
 ## Direction
 
-- Modern corporate workstation: warm putty desktop, white windows, light grey chrome, restrained Fluent blue.
-- No neon, cyberpunk, hacker terminals, scanlines, glow, glassmorphism, or dark navy global backgrounds.
+- Two first-class appearances: **light** (warm putty desktop, white windows, light grey chrome, Fluent blue) and **dark** (deep slate desktop, charcoal windows, muted chrome, brighter Fluent blue).
+- Dark mode is the default. Light mode is a designed counterpart, not a colour inversion. Both must meet the contrast rules below.
+- No neon, cyberpunk, hacker terminals, scanlines, glow, glassmorphism, or purple gradients in either mode.
 - Use red and green only for verdicts and destructive/success states.
 - The browser, mail client, dialogs, and taskbar provide hierarchy. Do not stack a game heading, an eyebrow, and a subtitle above every screen.
 
@@ -32,6 +33,8 @@ PhishSim is an ordinary office workstation that happens to be a game. The deskto
 
 ## Colour tokens
 
+### Light
+
 | Token | Hex |
 |---|---|
 | Desktop | `#E7E4DC` |
@@ -51,14 +54,37 @@ PhishSim is an ordinary office workstation that happens to be a game. The deskto
 | Warning | `#7A4B00` |
 | Warning surface | `#FFF4CE` |
 
+### Dark
+
+| Token | Hex |
+|---|---|
+| Desktop | `#10161E` |
+| Window | `#202832` |
+| Chrome | `#262F39` |
+| Border | `#3B4652` |
+| Divider | `#3B4652` |
+| Text | `#F2F5F8` |
+| Secondary text | `#AAB6C4` |
+| Action | `#2F7FE0` |
+| Action hover | `#3B8FEA` |
+| Action pressed | `#1F5FA8` |
+| Selection | `#1E4F84` |
+| Success | `#4ADE80` |
+| Success surface | `#12301F` |
+| Danger | `#FF7B72` |
+| Danger surface | `#3A1A1E` |
+| Warning | `#F2C94C` |
+| Warning surface | `#332A12` |
+
 ## Windows and controls
 
 - Window radius: 8 px. Button radius: 6 px. Inline panel radius: 4 px.
 - 1 px borders before shadows. Shadows only for floating windows/dialogs.
-- Primary button: blue. Secondary button: white with a 1 px border.
-- Touch targets: 88–96 px tall; 16 px between targets.
+- Primary button: accent blue with white text. Secondary button: window colour with a 1 px border.
+- Touch targets: 64–112 px tall; at least 16 px between targets.
 - Do not rely on hover. Pressed/focus/disabled must remain distinguishable.
 - No drag-only interactions, tiny close glyphs, or desktop-sized controls.
+- Use theme variations (`HeadingLabel`, `SecondaryLabel`, `MonoLabel`, `PrimaryButton`, `IconTile`, `IconTilePanel`, `WindowPanel`, `ChromePanel`, `TaskbarPanel`, `AddressBarPanel`, `PageFieldPanel`, `DialogPanel`) instead of per-scene styleboxes.
 
 ## Task 4 pattern
 
@@ -71,6 +97,7 @@ PhishSim is an ordinary office workstation that happens to be a game. The deskto
 
 ## Acceptance gate
 
+- Both dark and light modes pass contrast: primary text at least 4.5:1, large text at least 3:1, controls at least 3:1 against their surface.
 - Body text readable at 720p without zooming.
 - No all-caps body text.
 - No pixel/display font in body, URLs, buttons, or feedback.

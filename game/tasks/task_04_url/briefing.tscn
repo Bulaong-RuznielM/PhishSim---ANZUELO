@@ -1,18 +1,11 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://game/tasks/task_04_url/briefing.gd" id="1_briefing"]
 [ext_resource type="Theme" path="res://game/ui/themes/desktop_theme.tres" id="2_theme"]
 [ext_resource type="Texture2D" path="res://ASSETS/NEW ASSETS/icons/ffffff/transparent/1x1/delapouite/wireframe-globe.png" id="3_icon"]
 
-[sub_resource type="StyleBoxFlat" id="TaskbarPanel"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.952941, 0.94902, 0.945098, 1)
-border_width_top = 1
-border_color = Color(0.784314, 0.776471, 0.768627, 1)
-
+[ext_resource type="PackedScene" path="res://game/ui/components/desktop_wallpaper.tscn" id="9_wallpaper"]
+[ext_resource type="Script" path="res://game/ui/components/theme_accent_icon.gd" id="20_accent"]
 [node name="UrlBriefing" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -31,6 +24,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.905882, 0.894118, 0.862745, 1)
+
+
+[node name="Wallpaper" parent="." instance=ExtResource("9_wallpaper")]
+layout_mode = 1
 
 [node name="SafeArea" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -73,7 +70,7 @@ layout_mode = 2
 theme_override_constants/separation = 14
 
 [node name="Icon" type="TextureRect" parent="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin/TitleRow"]
-modulate = Color(0.0588235, 0.423529, 0.741176, 1)
+script = ExtResource("20_accent")
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture = ExtResource("3_icon")
@@ -89,10 +86,10 @@ text = "Task briefing"
 vertical_alignment = 1
 
 [node name="DesktopButton" type="Button" parent="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin/TitleRow"]
-custom_minimum_size = Vector2(160, 56)
+custom_minimum_size = Vector2(160, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
-text = "Desktop"
+text = "Back"
 
 [node name="ContentMargin" type="MarginContainer" parent="SafeArea/Layout/Window/WindowLayout"]
 layout_mode = 2
@@ -125,21 +122,21 @@ autowrap_mode = 3
 
 [node name="Check1" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/BodyColumn/Body"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_type_variation = &"SecondaryLabel"
 theme_override_font_sizes/font_size = 32
 text = "• Look for look-alike spelling and numbers replacing letters."
 autowrap_mode = 3
 
 [node name="Check2" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/BodyColumn/Body"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_type_variation = &"SecondaryLabel"
 theme_override_font_sizes/font_size = 32
 text = "• Watch for a familiar brand name used as a subdomain."
 autowrap_mode = 3
 
 [node name="Check3" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/BodyColumn/Body"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_type_variation = &"SecondaryLabel"
 theme_override_font_sizes/font_size = 32
 text = "• Your answer is final for each case."
 autowrap_mode = 3
@@ -168,7 +165,7 @@ text = "Start task"
 [node name="Taskbar" type="PanelContainer" parent="SafeArea/Layout"]
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
-theme_override_styles/panel = SubResource("TaskbarPanel")
+theme_type_variation = &"ChromePanel"
 
 [node name="TaskbarMargin" type="MarginContainer" parent="SafeArea/Layout/Taskbar"]
 layout_mode = 2
@@ -183,7 +180,7 @@ theme_override_constants/separation = 24
 
 [node name="WorkstationLabel" type="Label" parent="SafeArea/Layout/Taskbar/TaskbarMargin/TaskbarRow"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_type_variation = &"SecondaryLabel"
 theme_override_font_sizes/font_size = 24
 text = "ANZUELO Workstation"
 vertical_alignment = 1
@@ -196,7 +193,7 @@ mouse_filter = 2
 [node name="CreditsLabel" type="Label" parent="SafeArea/Layout/Taskbar/TaskbarMargin/TaskbarRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_type_variation = &"SecondaryLabel"
 theme_override_font_sizes/font_size = 24
 text = "Credits 0"
 vertical_alignment = 1

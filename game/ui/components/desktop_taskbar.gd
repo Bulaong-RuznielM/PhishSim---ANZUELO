@@ -41,12 +41,13 @@ func _process(delta: float) -> void:
 func set_active_app(app: String) -> void:
 	_active_app = app
 	for pair in [
+		["desktop", desktop_button],
 		["tasks", tasks_button],
 		["upgrades", upgrades_button],
 		["settings", settings_button],
 	]:
 		var button: Button = pair[1]
-		button.theme_type_variation = &"PrimaryButton" if pair[0] == _active_app else &""
+		button.theme_type_variation = &"NavActive" if pair[0] == _active_app else &""
 
 func _on_credits_changed(total: int) -> void:
 	_update_credits(total)

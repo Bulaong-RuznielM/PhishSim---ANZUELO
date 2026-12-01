@@ -1,6 +1,5 @@
 extends Node
 
-const SETTINGS_PATH := "user://settings.cfg"
 const DEFAULT_MAX_FPS := 60
 
 var vsync_enabled: bool = true
@@ -21,11 +20,8 @@ func set_max_fps(value: int) -> void:
 	_save()
 
 func _load() -> void:
-	var config := ConfigFile.new()
-	if config.load(SETTINGS_PATH) != OK:
-		return
-	vsync_enabled = bool(config.get_value("display", "vsync", true))
-	max_fps = int(config.get_value("display", "max_fps", DEFAULT_MAX_FPS))
+	vsync_enabled = bool(SettingsStore.get_value("display", "vsync", true))
+	max_fps = int(SettingsStore.get_value("display", "max_fps", DEFAULT_MAX_FPS))
 	if max_fps <= 0:
 		max_fps = int(DisplayServer.screen_get_refresh_rate())
 		if max_fps <= 0:
@@ -37,7 +33,7 @@ func _apply() -> void:
 	Engine.max_fps = max_fps
 
 func _save() -> void:
-	var config := ConfigFile.new()
-	config.set_value("display", "vsync", vsync_enabled)
-	config.set_value("display", "max_fps", max_fps)
-	config.save(SETTINGS_PATH)
+	SettingsStore.set_values("display", {
+		"vsync": vsync_enabled,
+		"max_fps": max_fps,
+	})

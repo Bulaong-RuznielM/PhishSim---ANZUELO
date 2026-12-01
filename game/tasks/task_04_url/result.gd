@@ -11,6 +11,8 @@ const ROW_SCENE := preload("res://game/tasks/task_04_url/result_row.tscn")
 @onready var total_credits_label: Label = %TotalCreditsLabel
 
 func _ready() -> void:
+	reward_label.add_theme_color_override("font_color", ThemeManager.success_color())
+	ThemeManager.mode_changed.connect(_on_theme_changed)
 	var result := GameState.last_result
 	if result.is_empty():
 		summary_label.text = "No report available"
@@ -44,6 +46,9 @@ func _ready() -> void:
 		rows.add_child(row)
 		row.setup(answer)
 		rows.add_child(HSeparator.new())
+
+func _on_theme_changed(_mode: String) -> void:
+	reward_label.add_theme_color_override("font_color", ThemeManager.success_color())
 
 func _on_retry_pressed() -> void:
 	get_tree().change_scene_to_file(PLAY_SCENE)

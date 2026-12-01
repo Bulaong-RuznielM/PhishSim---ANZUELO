@@ -36,17 +36,24 @@ func _build_rows() -> void:
 
 		var description := Label.new()
 		description.text = String(data.get("Description", ""))
-		description.add_theme_color_override("font_color", Color(0.360784, 0.360784, 0.360784, 1))
+		description.theme_type_variation = &"SecondaryLabel"
 		description.add_theme_font_size_override("font_size", 26)
 		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		details.add_child(description)
 
 		var status := Label.new()
 		status.text = "Locked"
-		status.add_theme_color_override("font_color", Color(0.360784, 0.360784, 0.360784, 1))
+		status.custom_minimum_size = Vector2(120, 0)
+		status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		status.theme_type_variation = &"SecondaryLabel"
 		status.add_theme_font_size_override("font_size", 24)
 		status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		row.add_child(status)
+
+		var right_padding := Control.new()
+		right_padding.custom_minimum_size = Vector2(20, 0)
+		right_padding.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(right_padding)
 
 		rows.add_child(HSeparator.new())
 

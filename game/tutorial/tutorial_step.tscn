@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://game/tutorial/tutorial_step.gd" id="1_step"]
 [ext_resource type="Theme" path="res://game/ui/themes/desktop_theme.tres" id="2_theme"]
@@ -6,18 +6,8 @@
 [ext_resource type="Texture2D" path="res://ASSETS/NEW ASSETS/icons/ffffff/transparent/1x1/delapouite/id-card.png" id="4_tasks"]
 [ext_resource type="Texture2D" path="res://ASSETS/NEW ASSETS/icons/ffffff/transparent/1x1/delapouite/open-folder.png" id="5_upgrades"]
 [ext_resource type="Texture2D" path="res://ASSETS/NEW ASSETS/icons/ffffff/transparent/1x1/delapouite/settings-knobs.png" id="6_settings"]
-
-[sub_resource type="StyleBoxFlat" id="HighlightBox"]
-bg_color = Color(0.898039, 0.945098, 0.984314, 0.18)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.0588235, 0.423529, 0.741176, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[ext_resource type="PackedScene" path="res://game/ui/components/desktop_wallpaper.tscn" id="9_wallpaper"]
+[ext_resource type="Script" path="res://game/ui/components/theme_accent_icon.gd" id="20_accent"]
 
 [node name="TutorialStep" type="Control"]
 layout_mode = 3
@@ -37,6 +27,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.905882, 0.894118, 0.862745, 1)
+
+
+[node name="Wallpaper" parent="." instance=ExtResource("9_wallpaper")]
+layout_mode = 1
 
 [node name="SafeArea" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -69,9 +63,13 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Icon" type="TextureRect" parent="SafeArea/Layout/Content/IconColumn/TasksSlot"]
-modulate = Color(0.0588235, 0.423529, 0.741176, 1)
-custom_minimum_size = Vector2(128, 128)
+[node name="Tile" type="PanelContainer" parent="SafeArea/Layout/Content/IconColumn/TasksSlot"]
+custom_minimum_size = Vector2(152, 152)
+layout_mode = 2
+theme_type_variation = &"IconTilePanel"
+
+[node name="Icon" type="TextureRect" parent="SafeArea/Layout/Content/IconColumn/TasksSlot/Tile"]
+script = ExtResource("20_accent")
 layout_mode = 2
 texture = ExtResource("4_tasks")
 expand_mode = 1
@@ -88,9 +86,13 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Icon" type="TextureRect" parent="SafeArea/Layout/Content/IconColumn/UpgradesSlot"]
-modulate = Color(0.0588235, 0.423529, 0.741176, 1)
-custom_minimum_size = Vector2(128, 128)
+[node name="Tile" type="PanelContainer" parent="SafeArea/Layout/Content/IconColumn/UpgradesSlot"]
+custom_minimum_size = Vector2(152, 152)
+layout_mode = 2
+theme_type_variation = &"IconTilePanel"
+
+[node name="Icon" type="TextureRect" parent="SafeArea/Layout/Content/IconColumn/UpgradesSlot/Tile"]
+script = ExtResource("20_accent")
 layout_mode = 2
 texture = ExtResource("5_upgrades")
 expand_mode = 1
@@ -107,9 +109,13 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Icon" type="TextureRect" parent="SafeArea/Layout/Content/IconColumn/SettingsSlot"]
-modulate = Color(0.0588235, 0.423529, 0.741176, 1)
-custom_minimum_size = Vector2(128, 128)
+[node name="Tile" type="PanelContainer" parent="SafeArea/Layout/Content/IconColumn/SettingsSlot"]
+custom_minimum_size = Vector2(152, 152)
+layout_mode = 2
+theme_type_variation = &"IconTilePanel"
+
+[node name="Icon" type="TextureRect" parent="SafeArea/Layout/Content/IconColumn/SettingsSlot/Tile"]
+script = ExtResource("20_accent")
 layout_mode = 2
 texture = ExtResource("6_settings")
 expand_mode = 1
@@ -173,7 +179,7 @@ text = "Welcome"
 [node name="StepBody" type="Label" parent="SafeArea/Layout/Content/CoachArea/CoachWindow/WindowLayout/BodyMargin/Body"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_type_variation = &"SecondaryLabel"
 theme_override_font_sizes/font_size = 32
 text = "This is your workstation."
 autowrap_mode = 3
@@ -227,4 +233,3 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("HighlightBox")

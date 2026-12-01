@@ -6,22 +6,22 @@ The active game lives under `game/`. Assets stay under `ASSETS/`, `AUDIO/`, and 
 res://
 ├── game/
 │   ├── boot/                 # startup scene, intro video
-│   ├── core/                 # GameState autoload, persistent audio player
-│   ├── hub/                  # main phone/desktop hub
-│   ├── menu/                 # title menu
-│   ├── settings/             # settings screen and audio persistence
+│   ├── core/                 # GameState, ThemeManager, DisplayManager, SettingsStore, audio player
+│   ├── hub/                  # desktop: shortcuts, Today window, taskbar
+│   ├── menu/                 # launcher menu
+│   ├── settings/             # audio, display, appearance
 │   ├── story/                # seven story slides
+│   ├── training/             # story/tutorial re-entry window
 │   ├── tasks/
-│   │   ├── task_screen.tscn  # task screen
-│   │   ├── task_carousel.tscn
+│   │   ├── task_screen.tscn  # vertical task selector
 │   │   ├── task_01_popups/   # briefing, challenge, debrief, popups
 │   │   ├── task_02_email/    # inbox, email views, results, briefing
 │   │   ├── task_03_sms/      # SMS triage
-│   │   └── task_04_url/      # URL analysis
+│   │   └── task_04_url/      # complete URL-analysis slice
 │   ├── tutorial/             # five live tutorial steps
 │   ├── ui/
-│   │   ├── components/       # taskbar, task rows, shared controls
-│   │   └── themes/           # desktop/task themes
+│   │   ├── components/       # taskbar, wallpaper, task rows, themed icons
+│   │   └── themes/           # dark and light desktop themes
 │   ├── upgrades/             # upgrade shop shell
 │   └── legacy/               # unfinished prototypes, ignored by Godot
 ├── ASSETS/                   # art, icons, cutscenes, tutorial images
@@ -45,7 +45,9 @@ res://
 
 | Name | Path | Purpose |
 | --- | --- | --- |
-| `GameState` | `res://game/core/game_state.gd` | Cross-scene run state |
+| `GameState` | `res://game/core/game_state.gd` | Cross-scene run state, credits, save data |
+| `ThemeManager` | `res://game/core/theme_manager.gd` | Dark/light theme, persistence, colour helpers |
+| `DisplayManager` | `res://game/core/display_manager.gd` | VSync and frame limit |
 | `AudioPlayer` | `res://game/core/audio_player.tscn` | Persistent music player |
 | `_mcp_game_helper` | `res://addons/godot_ai/runtime/game_helper.gd` | Godot AI MCP runtime helper |
 
