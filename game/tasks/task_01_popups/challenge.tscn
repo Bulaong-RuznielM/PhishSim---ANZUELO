@@ -1,0 +1,83 @@
+[gd_scene load_steps=4 format=3 uid="uid://bcjdmh7jeni"]
+
+[ext_resource type="Script" path="res://game/tasks/task_01_popups/challenge.gd" id="1_imwvx"]
+[ext_resource type="Texture2D" uid="uid://lyui542c83ya" path="res://ASSETS/windows/windows_border - Copy.png" id="2_nhx6b"]
+
+[sub_resource type="Curve2D" id="Curve2D_pcmdc"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -213, 729.043, 0, 0, 0, 0, 1476, 727.007, 0, 0, 0, 0, 1464.91, 311.723, 0, 0, 0, 0, 1473, 119.131, 0, 0, 0, 0, 1485.73, -97.345, 0, 0, 0, 0, 1337, -95.7124, 0, 0, 0, 0, 1225, 103.858, 0, 0, 0, 0, 1089, -91.6395, 0, 0, 0, 0, 961, 103.858, 0, 0, 0, 0, 814, -99.7853, 0, 0, 0, 0, 691, 98.767, 0, 0, 0, 0, 555, -93.676, 0, 0, 0, 0, 429, 103.858, 0, 0, 0, 0, 304, -88.5849, 0, 0, 0, 0, 185, 101.822, 0, 0, 0, 0, 79, -95.7124, 0, 0, 0, 0, -68, 103.858, 0, 0, 0, 0, -211, -93.676, 0, 0, 0, 0, -298.132, -99.7853, 0, 0, 0, 0, -279, 456.161, 0, 0, 0, 0, -143, 257.609, 0, 0, 0, 0, -51, 465.325, 0, 0, 0, 0, 68.5548, 254.406, 0, 0, 0, 0, 145, 473.471, 0, 0, 0, 0, 299.583, 208.474, 0, 0, 0, 0, 432.322, 470.8, 0, 0, 0, 0, 571.141, 233.992, 0, 0, 0, 0, 701.854, 451.406, 0, 0, 0, 0, 820.408, 233.992, 0, 0, 0, 0, 990.639, 470.8, 0, 0, 0, 0, 1076.77, 247.261, 0, 0, 0, 0, 1238.89, 451.406, 0, 0, 0, 0, 1352.38, 266.655, 277.358, 77.0749, -277.358, -77.0749, 1200.39, 626.971, 0, 0, 0, 0, -273.934, 626.971, 0, 0, 0, 0, -298.132, 720.152, 0, 0, 0, 0, -213, 729.043)
+}
+point_count = 37
+
+[node name="Task_1" type="Node2D"]
+script = ExtResource("1_imwvx")
+
+[node name="MainWindow" type="Sprite2D" parent="."]
+position = Vector2(-4.76837e-07, -1.19209e-07)
+texture = ExtResource("2_nhx6b")
+
+[node name="Button" type="Button" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 685.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = -487.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+text = "Go back to TASKS"
+metadata/_edit_use_anchors_ = true
+
+[node name="ADNumber" type="Label" parent="."]
+offset_left = 255.0
+offset_top = -535.0
+offset_right = 671.0
+offset_bottom = -468.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+text = "No. of ADS:"
+
+[node name="PopUpPath" type="Path2D" parent="."]
+position = Vector2(-487, -233.125)
+scale = Vector2(0.81172, 0.860597)
+curve = SubResource("Curve2D_pcmdc")
+
+[node name="PopUpSpawnLocation" type="PathFollow2D" parent="PopUpPath"]
+unique_name_in_owner = true
+position = Vector2(-213, 729.043)
+rotation = -0.00120545
+
+[node name="TimerMain" type="Timer" parent="."]
+autostart = true
+
+[node name="TimerAdsCounter" type="Timer" parent="."]
+wait_time = 0.05
+autostart = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="TimeLeft" type="Label" parent="."]
+offset_left = -155.0
+offset_top = -468.0
+offset_right = 261.0
+offset_bottom = -401.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 41
+text = "Time Left: "
+
+[node name="TimerGameSecond" type="Timer" parent="."]
+wait_time = 0.816
+autostart = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="TimerMain" to="." method="_on_timer_main_timeout"]
+[connection signal="timeout" from="TimerAdsCounter" to="." method="_on_timer_ads_counter_timeout"]
+[connection signal="timeout" from="TimerGameSecond" to="." method="_on_timer_game_second_timeout"]

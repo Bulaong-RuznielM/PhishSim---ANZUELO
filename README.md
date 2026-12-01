@@ -1,47 +1,65 @@
-# ‼️EXPO EVENT IS FINISHED AND THE PROJECT WON'T BE UPDATED
+# PhishSim
 
----
+PhishSim is an educational phishing-awareness game built by ANZUELO. Players practise recognising suspicious pop-ups, emails, SMS messages, and URLs in a safe simulated environment.
 
-PhishSim
+## Requirements
 
-PhishSim is an educational game developed by ANZUELO to enhance phishing awareness and improve digital security skills. This game aims to educate players on identifying phishing threats and safe online practices through interactive gameplay.
+- Godot **4.7.2** (mobile renderer)
+- Windows for the local toolchain in this repository
+- Python 3.13 (`py -3`) for the project checker
 
-Table of Contents
+Godot is not on `PATH` in this environment. Use the console build:
 
-Overview
+```powershell
+$env:GODOT_EXE = "C:\Users\Admin\Desktop\PC PROGRAMS\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe"
+```
 
-Usage
+## Run
 
-Contributing
+Open `project.godot` in Godot, or run:
 
-License
+```powershell
+& $env:GODOT_EXE --path .
+```
 
-Disclaimer
+The project targets **mobile landscape** at a 1920×1080 reference resolution.
 
-Contact
+## Development layout
 
+See [`docs/FOLDER_STRUCTURE.md`](docs/FOLDER_STRUCTURE.md).
 
+Active screens live in `game/`. Assets remain in `ASSETS/`, `AUDIO/`, and `FONTS/`. Unfinished prototypes are quarantined in `game/legacy/` behind a `.gdignore`.
 
----
+## Verify before committing
 
-Overview
+```powershell
+# Broken paths, missing UIDs, case-sensitive path errors
+py -3 .opencode/skills/godot-nodes-scenes/scripts/check_godot_project.py . --json
 
-PhishSim provides users with a series of scenarios and challenges to help them recognize common phishing techniques and security risks in a controlled, gamified environment. It’s designed for educational and training purposes within approved institutions or organizations.
+# Import / refresh the editor cache
+& $env:GODOT_EXE --headless --path . --import
 
-Contributing
+# Run the main scene and fail on script errors
+& $env:GODOT_EXE --headless --path . --fixed-fps 60 --quit-after 300 2>&1 | Tee-Object -FilePath godot_smoke.log
+Select-String -Path godot_smoke.log -Pattern 'SCRIPT ERROR|ERROR:|Parse Error|Failed to load'
 
-Contributions are welcome by approved contributors. Please refer to the CONTRIBUTING.md for guidelines on how to contribute effectively.
+# Foundation regression check (main scene, autoloads, scene loading, GameState reset)
+& $env:GODOT_EXE --headless --path . --script res://tests/verify_foundation.gd
+```
 
+Godot returns exit code 0 even when scripts fail at runtime, so always inspect the log.
 
----
+## Current state
 
-License
+The foundation cleanup has:
 
-This project is protected under the ANZUELO Copyright License Agreement. Unauthorized copying, distribution, modification, or usage of this software outside the authorized personnel or organization is strictly prohibited.
+- restored a runnable project
+- renamed the `Global` autoload to `GameState`
+- removed unused `TaskGlobal` and `GlobalData` autoloads
+- moved active scenes and scripts into `game/`
+- removed editor crash backups, an old `.pck`, and unused large media
+- fixed broken scene paths, stale script references, and visible copy typos
+- added working audio-volume persistence in the settings screen
+- quarantined unreachable prototypes in `game/legacy/`
 
-
----
-
-Disclaimer
-
-PhishSim is provided for educational purposes. ANZUELO assumes no liability for improper or unauthorized use. PhishSim is intended solely for authorized distribution within ANZUELO and its designated affiliates. Unauthorized distribution or sharing outside approved channels may result in legal action.
+The four core tasks still need their gameplay logic, scoring, progression, and UI rebuilt in later passes.

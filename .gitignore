@@ -1,3 +1,10 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Build and editor artefacts
+*.pck
+*.tmp
+foundation_check_*.json
+godot_*.log
+foundation_*.log
