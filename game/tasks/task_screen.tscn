@@ -1,56 +1,118 @@
-[gd_scene load_steps=5 format=3 uid="uid://jlc10skc3u2v"]
+[gd_scene load_steps=6 format=3 uid="uid://jlc10skc3u2v"]
 
-[ext_resource type="Script" path="res://game/tasks/task_screen.gd" id="1_fjnlb"]
-[ext_resource type="Texture2D" uid="uid://lyui542c83ya" path="res://ASSETS/windows/windows_border - Copy.png" id="2_ioskh"]
-[ext_resource type="PackedScene" uid="uid://te8o6b5ichyu" path="res://game/tasks/task_carousel.tscn" id="4_cr6a6"]
-[ext_resource type="FontFile" uid="uid://cgsxe0kffiqdb" path="res://ASSETS/NEW ASSETS/kenney_ui-pack/Font/Kenney Future.ttf" id="5_r0uw5"]
+[ext_resource type="Script" path="res://game/tasks/task_screen.gd" id="1_screen"]
+[ext_resource type="Theme" path="res://game/ui/themes/desktop_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://game/ui/components/desktop_taskbar.tscn" id="3_taskbar"]
+[ext_resource type="Texture2D" path="res://ASSETS/NEW ASSETS/icons/ffffff/transparent/1x1/delapouite/id-card.png" id="4_icon"]
 
-[node name="TASKS" type="Control"]
+[node name="Tasks" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_fjnlb")
+theme = ExtResource("2_theme")
+script = ExtResource("1_screen")
 
-[node name="WindowsBorder-Copy" type="Sprite2D" parent="."]
-position = Vector2(960, 540)
-texture = ExtResource("2_ioskh")
-
-[node name="Button" type="Button" parent="."]
-modulate = Color(1, 0, 0, 1)
-self_modulate = Color(1, 0, 0, 1)
-layout_mode = 0
-offset_left = 1816.0
-offset_right = 1920.0
-offset_bottom = 96.0
-
-[node name="TaskUI" type="Control" parent="."]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="ScrollContainer" parent="TaskUI" instance=ExtResource("4_cr6a6")]
+[node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
-offset_left = 32.0
-offset_top = 88.0
-offset_right = 1848.0
-offset_bottom = 896.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0.905882, 0.894118, 0.862745, 1)
 
-[node name="TaskSelectorScene" type="Label" parent="."]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 56.0
-offset_right = 1210.0
-offset_bottom = 214.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("5_r0uw5")
-theme_override_font_sizes/font_size = 116
-text = "Task Selector"
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 16
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[node name="Layout" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Window" type="PanelContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="WindowLayout" type="VBoxContainer" parent="SafeArea/Layout/Window"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleBar" type="PanelContainer" parent="SafeArea/Layout/Window/WindowLayout"]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+theme_type_variation = &"ChromePanel"
+
+[node name="TitleMargin" type="MarginContainer" parent="SafeArea/Layout/Window/WindowLayout/TitleBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="TitleRow" type="HBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin/TitleRow"]
+modulate = Color(0.0588235, 0.423529, 0.741176, 1)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("4_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 30
+text = "Tasks"
+vertical_alignment = 1
+
+[node name="DesktopButton" type="Button" parent="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin/TitleRow"]
+custom_minimum_size = Vector2(160, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Desktop"
+
+[node name="ContentMargin" type="MarginContainer" parent="SafeArea/Layout/Window/WindowLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SummaryLabel" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 28
+text = "0 of 4 complete"
+
+[node name="Rows" type="VBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="Taskbar" parent="SafeArea/Layout" instance=ExtResource("3_taskbar")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[connection signal="pressed" from="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin/TitleRow/DesktopButton" to="." method="_on_desktop_pressed"]

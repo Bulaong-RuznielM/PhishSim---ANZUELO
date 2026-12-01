@@ -12,6 +12,7 @@ var coins: int = 0
 var completed_tasks: Dictionary = {}
 var best_scores: Dictionary = {}
 var last_result: Dictionary = {}
+var settings_return_scene := "res://game/hub/hub.tscn"
 
 var ads: int = 0
 var task_2_remove_task: Dictionary = {}

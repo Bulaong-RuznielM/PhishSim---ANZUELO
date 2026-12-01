@@ -1,6 +1,6 @@
 extends Control
 
-const TASK_SCENE := "res://game/tasks/task_screen.tscn"
+const HUB_SCENE := "res://game/hub/hub.tscn"
 const PLAY_SCENE := "res://game/tasks/task_04_url/play.tscn"
 const ROW_SCENE := preload("res://game/tasks/task_04_url/result_row.tscn")
 
@@ -49,4 +49,4 @@ func _on_retry_pressed() -> void:
 	get_tree().change_scene_to_file(PLAY_SCENE)
 
 func _on_desktop_pressed() -> void:
-	get_tree().change_scene_to_file(TASK_SCENE)
+	get_tree().change_scene_to_file(HUB_SCENE)

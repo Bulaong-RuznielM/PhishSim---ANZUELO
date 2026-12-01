@@ -1,31 +1,12 @@
-[gd_scene load_steps=3 format=3 uid="uid://d3jkmpfms2qcl"]
+[gd_scene load_steps=3 format=3]
 
-[ext_resource type="Script" path="res://game/tutorial/tutorial_03_tasks.gd" id="1_j66mt"]
-[ext_resource type="Texture2D" uid="uid://du2ea8bxdmkvh" path="res://ASSETS/Tutorial/tutorial_03.png" id="2_hikqk"]
+[ext_resource type="PackedScene" path="res://game/tutorial/tutorial_step.tscn" id="1_step"]
 
-[node name="TutorialInitial" type="Node2D"]
-script = ExtResource("1_j66mt")
-
-[node name="TextureRect" type="TextureRect" parent="."]
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("2_hikqk")
-
-[node name="Button" type="Button" parent="."]
-offset_left = 848.0
-offset_top = 864.0
-offset_right = 1197.0
-offset_bottom = 985.0
-theme_override_font_sizes/font_size = 71
-text = "Next --->"
-
-[node name="skip_button" type="Button" parent="."]
-offset_left = 1439.0
-offset_top = -3.0
-offset_right = 1918.0
-offset_bottom = 118.0
-theme_override_font_sizes/font_size = 71
-text = "SKIP Tutorials"
-
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="skip_button" to="." method="_on_skip_button_pressed"]
+[node name="Tutorial03" instance=ExtResource("1_step")]
+step_index = 3
+step_count = 5
+focus_app = "tasks"
+step_title = "Tasks"
+step_body = "Tasks is the focus of the game. Each one practises a different phishing check."
+next_scene = "res://game/tutorial/tutorial_04_settings.tscn"
+is_final = false

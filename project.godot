@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameState="*res://game/core/game_state.gd"
+DisplayManager="*res://game/core/display_manager.gd"
 AudioPlayer="*res://game/core/audio_player.tscn"
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 
@@ -32,6 +33,8 @@ window/size/viewport_height=1080
 window/size/mode=3
 window/size/initial_position_type=0
 window/stretch/mode="viewport"
+window/vsync/vsync_mode=1
+window/handheld/orientation=0
 
 [dotnet]
 

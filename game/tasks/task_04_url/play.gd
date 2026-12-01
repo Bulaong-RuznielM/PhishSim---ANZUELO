@@ -3,6 +3,7 @@ extends Control
 const TASK_ID := "task_04_url"
 const RESULT_SCENE := "res://game/tasks/task_04_url/result.tscn"
 const TASK_SCENE := "res://game/tasks/task_screen.tscn"
+const HUB_SCENE := "res://game/hub/hub.tscn"
 const CASE_PATHS := [
 	"res://game/tasks/task_04_url/cases/url_01.tres",
 	"res://game/tasks/task_04_url/cases/url_02.tres",
@@ -116,7 +117,7 @@ func _finish() -> void:
 	get_tree().change_scene_to_file(RESULT_SCENE)
 
 func _on_desktop_pressed() -> void:
-	get_tree().change_scene_to_file(TASK_SCENE)
+	get_tree().change_scene_to_file(HUB_SCENE)
 
 func _update_credits() -> void:
 	credits_label.text = "Credits %d" % GameState.coins

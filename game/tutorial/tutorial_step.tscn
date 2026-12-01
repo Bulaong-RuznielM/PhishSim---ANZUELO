@@ -1,0 +1,230 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/tutorial/tutorial_step.gd" id="1_step"]
+[ext_resource type="Theme" path="res://game/ui/themes/desktop_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://game/ui/components/desktop_taskbar.tscn" id="3_taskbar"]
+[ext_resource type="Texture2D" path="res://ASSETS/NEW ASSETS/icons/ffffff/transparent/1x1/delapouite/id-card.png" id="4_tasks"]
+[ext_resource type="Texture2D" path="res://ASSETS/NEW ASSETS/icons/ffffff/transparent/1x1/delapouite/open-folder.png" id="5_upgrades"]
+[ext_resource type="Texture2D" path="res://ASSETS/NEW ASSETS/icons/ffffff/transparent/1x1/delapouite/settings-knobs.png" id="6_settings"]
+
+[sub_resource type="StyleBoxFlat" id="HighlightBox"]
+bg_color = Color(0.898039, 0.945098, 0.984314, 0.18)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.0588235, 0.423529, 0.741176, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="TutorialStep" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_step")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.905882, 0.894118, 0.862745, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 16
+
+[node name="Layout" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Content" type="HBoxContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 48
+
+[node name="IconColumn" type="VBoxContainer" parent="SafeArea/Layout/Content"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="TasksSlot" type="VBoxContainer" parent="SafeArea/Layout/Content/IconColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="SafeArea/Layout/Content/IconColumn/TasksSlot"]
+modulate = Color(0.0588235, 0.423529, 0.741176, 1)
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("4_tasks")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="SafeArea/Layout/Content/IconColumn/TasksSlot"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Tasks"
+horizontal_alignment = 1
+
+[node name="UpgradesSlot" type="VBoxContainer" parent="SafeArea/Layout/Content/IconColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="SafeArea/Layout/Content/IconColumn/UpgradesSlot"]
+modulate = Color(0.0588235, 0.423529, 0.741176, 1)
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("5_upgrades")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="SafeArea/Layout/Content/IconColumn/UpgradesSlot"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Upgrades"
+horizontal_alignment = 1
+
+[node name="SettingsSlot" type="VBoxContainer" parent="SafeArea/Layout/Content/IconColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="SafeArea/Layout/Content/IconColumn/SettingsSlot"]
+modulate = Color(0.0588235, 0.423529, 0.741176, 1)
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("6_settings")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="SafeArea/Layout/Content/IconColumn/SettingsSlot"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="CoachArea" type="CenterContainer" parent="SafeArea/Layout/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CoachWindow" type="PanelContainer" parent="SafeArea/Layout/Content/CoachArea"]
+custom_minimum_size = Vector2(820, 0)
+layout_mode = 2
+
+[node name="WindowLayout" type="VBoxContainer" parent="SafeArea/Layout/Content/CoachArea/CoachWindow"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleBar" type="PanelContainer" parent="SafeArea/Layout/Content/CoachArea/CoachWindow/WindowLayout"]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+theme_type_variation = &"ChromePanel"
+
+[node name="TitleMargin" type="MarginContainer" parent="SafeArea/Layout/Content/CoachArea/CoachWindow/WindowLayout/TitleBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="StepCounter" type="Label" parent="SafeArea/Layout/Content/CoachArea/CoachWindow/WindowLayout/TitleBar/TitleMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Training 1 of 5"
+vertical_alignment = 1
+
+[node name="BodyMargin" type="MarginContainer" parent="SafeArea/Layout/Content/CoachArea/CoachWindow/WindowLayout"]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+
+[node name="Body" type="VBoxContainer" parent="SafeArea/Layout/Content/CoachArea/CoachWindow/WindowLayout/BodyMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="StepTitle" type="Label" parent="SafeArea/Layout/Content/CoachArea/CoachWindow/WindowLayout/BodyMargin/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 44
+text = "Welcome"
+
+[node name="StepBody" type="Label" parent="SafeArea/Layout/Content/CoachArea/CoachWindow/WindowLayout/BodyMargin/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 32
+text = "This is your workstation."
+autowrap_mode = 3
+
+[node name="CoachingSpacer" type="Control" parent="SafeArea/Layout/Content/CoachArea/CoachWindow/WindowLayout/BodyMargin/Body"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Footer" type="PanelContainer" parent="SafeArea/Layout/Content/CoachArea/CoachWindow/WindowLayout"]
+layout_mode = 2
+theme_type_variation = &"ChromePanel"
+
+[node name="FooterMargin" type="MarginContainer" parent="SafeArea/Layout/Content/CoachArea/CoachWindow/WindowLayout/Footer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="FooterRow" type="HBoxContainer" parent="SafeArea/Layout/Content/CoachArea/CoachWindow/WindowLayout/Footer/FooterMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SkipButton" type="Button" parent="SafeArea/Layout/Content/CoachArea/CoachWindow/WindowLayout/Footer/FooterMargin/FooterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Skip tutorial"
+
+[node name="FooterSpacer" type="Control" parent="SafeArea/Layout/Content/CoachArea/CoachWindow/WindowLayout/Footer/FooterMargin/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="NextButton" type="Button" parent="SafeArea/Layout/Content/CoachArea/CoachWindow/WindowLayout/Footer/FooterMargin/FooterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 80)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 28
+text = "Next"
+
+[node name="Taskbar" parent="SafeArea/Layout" instance=ExtResource("3_taskbar")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Highlight" type="Panel" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("HighlightBox")

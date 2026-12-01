@@ -1,31 +1,12 @@
-[gd_scene load_steps=3 format=3 uid="uid://djg1ocy4tmfmo"]
+[gd_scene load_steps=3 format=3]
 
-[ext_resource type="Script" path="res://game/tutorial/tutorial_02_upgrades.gd" id="1_6wisr"]
-[ext_resource type="Texture2D" uid="uid://cn67bk74ky470" path="res://ASSETS/Tutorial/tutorial_02.png" id="1_tooeh"]
+[ext_resource type="PackedScene" path="res://game/tutorial/tutorial_step.tscn" id="1_step"]
 
-[node name="TutorialInitial" type="Node2D"]
-script = ExtResource("1_6wisr")
-
-[node name="TextureRect" type="TextureRect" parent="."]
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("1_tooeh")
-
-[node name="Button" type="Button" parent="."]
-offset_left = 848.0
-offset_top = 832.0
-offset_right = 1197.0
-offset_bottom = 953.0
-theme_override_font_sizes/font_size = 71
-text = "Next --->"
-
-[node name="skip_button" type="Button" parent="."]
-offset_left = 1439.0
-offset_top = -3.0
-offset_right = 1918.0
-offset_bottom = 118.0
-theme_override_font_sizes/font_size = 71
-text = "SKIP Tutorials"
-
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="skip_button" to="." method="_on_skip_button_pressed"]
+[node name="Tutorial02" instance=ExtResource("1_step")]
+step_index = 2
+step_count = 5
+focus_app = "upgrades"
+step_title = "Upgrades"
+step_body = "Upgrades will unlock as you progress. This is where you'll find them."
+next_scene = "res://game/tutorial/tutorial_03_tasks.tscn"
+is_final = false

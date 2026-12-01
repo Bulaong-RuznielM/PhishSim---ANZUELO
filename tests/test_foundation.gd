@@ -9,7 +9,6 @@ const ACTIVE_SCENES := [
 	"res://game/menu/menu.tscn",
 	"res://game/hub/hub.tscn",
 	"res://game/tasks/task_screen.tscn",
-	"res://game/tasks/task_carousel.tscn",
 	"res://game/settings/settings.tscn",
 	"res://game/upgrades/upgrades.tscn",
 	"res://game/story/story_01.tscn",
@@ -50,6 +49,7 @@ func suite_name() -> String:
 func test_main_scene_loads() -> void:
 	var packed := load(MAIN_SCENE) as PackedScene
 	assert_true(packed != null, "Main scene should load as a PackedScene")
+	assert_eq(int(ProjectSettings.get_setting("display/window/vsync/vsync_mode", 0)), 1, "VSync should be enabled")
 
 func test_active_scenes_exist() -> void:
 	for path: String in ACTIVE_SCENES:

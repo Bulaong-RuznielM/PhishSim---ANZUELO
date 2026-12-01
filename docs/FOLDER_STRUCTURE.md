@@ -18,9 +18,11 @@ res://
 │   │   ├── task_02_email/    # inbox, email views, results, briefing
 │   │   ├── task_03_sms/      # SMS triage
 │   │   └── task_04_url/      # URL analysis
-│   ├── tutorial/             # five tutorial slides
-│   ├── ui/themes/            # shared desktop/task themes
-│   ├── upgrades/             # upgrade shop
+│   ├── tutorial/             # five live tutorial steps
+│   ├── ui/
+│   │   ├── components/       # taskbar, task rows, shared controls
+│   │   └── themes/           # desktop/task themes
+│   ├── upgrades/             # upgrade shop shell
 │   └── legacy/               # unfinished prototypes, ignored by Godot
 ├── ASSETS/                   # art, icons, cutscenes, tutorial images
 ├── AUDIO/                    # music and sound effects

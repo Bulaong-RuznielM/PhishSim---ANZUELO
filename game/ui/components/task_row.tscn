@@ -1,0 +1,65 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/ui/components/task_row.gd" id="1_task_row"]
+
+[node name="TaskRow" type="HBoxContainer"]
+custom_minimum_size = Vector2(0, 112)
+theme_override_constants/separation = 20
+script = ExtResource("1_task_row")
+
+[node name="NumberLabel" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+theme_override_colors/font_color = Color(0.0588235, 0.423529, 0.741176, 1)
+theme_override_font_sizes/font_size = 30
+text = "01"
+vertical_alignment = 1
+
+[node name="Details" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 32
+text = "Task title"
+
+[node name="DescriptionLabel" type="Label" parent="Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 28
+text = "Task description."
+autowrap_mode = 3
+
+[node name="Status" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="StatusLabel" type="Label" parent="Status"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Not started"
+
+[node name="BestLabel" type="Label" parent="Status"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 24
+text = ""
+
+[node name="OpenButton" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Open"

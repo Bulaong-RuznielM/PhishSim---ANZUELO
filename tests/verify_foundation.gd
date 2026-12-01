@@ -8,7 +8,6 @@ const ACTIVE_SCENES := [
 	"res://game/menu/menu.tscn",
 	"res://game/hub/hub.tscn",
 	"res://game/tasks/task_screen.tscn",
-	"res://game/tasks/task_carousel.tscn",
 	"res://game/settings/settings.tscn",
 	"res://game/upgrades/upgrades.tscn",
 	"res://game/story/story_01.tscn",
@@ -53,7 +52,11 @@ func _run() -> void:
 		printerr("FAIL: main scene is not game/boot/main.tscn")
 		failures += 1
 
-	for autoload_name: String in ["GameState", "AudioPlayer"]:
+	if int(ProjectSettings.get_setting("display/window/vsync/vsync_mode", 0)) != 1:
+		printerr("FAIL: VSync is not enabled in project settings")
+		failures += 1
+
+	for autoload_name: String in ["GameState", "DisplayManager", "AudioPlayer"]:
 		var autoload_value: Variant = ProjectSettings.get_setting("autoload/%s" % autoload_name)
 		if autoload_value == null or String(autoload_value).is_empty():
 			printerr("FAIL: missing autoload %s" % autoload_name)

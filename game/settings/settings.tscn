@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://dkntrq2rkak5n"]
+[gd_scene load_steps=4 format=3 uid="uid://dkntrq2rkak5n"]
 
-[ext_resource type="Script" path="res://game/settings/settings.gd" id="1_vmq18"]
-[ext_resource type="Texture2D" uid="uid://lyui542c83ya" path="res://ASSETS/windows/windows_border - Copy.png" id="2_4b714"]
+[ext_resource type="Script" path="res://game/settings/settings.gd" id="1_settings"]
+[ext_resource type="Theme" path="res://game/ui/themes/desktop_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://game/ui/components/desktop_taskbar.tscn" id="3_taskbar"]
 
 [node name="Settings" type="Control"]
 layout_mode = 3
@@ -10,97 +11,233 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_vmq18")
+theme = ExtResource("2_theme")
+script = ExtResource("1_settings")
 
-[node name="WindowsBorder-Copy" type="Sprite2D" parent="."]
-position = Vector2(960, 540)
-texture = ExtResource("2_4b714")
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.905882, 0.894118, 0.862745, 1)
 
-[node name="EXIT_SETTING" type="Button" parent="."]
-layout_mode = 0
-offset_left = 1792.0
-offset_right = 1920.0
-offset_bottom = 112.0
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 16
 
-[node name="GridContainer" type="GridContainer" parent="."]
-modulate = Color(0, 0, 0, 1)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-scale = Vector2(1.76513, 1.79988)
+[node name="Layout" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 12
 
-[node name="DummyLabel" type="Label" parent="GridContainer"]
+[node name="Window" type="PanelContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="WindowLayout" type="VBoxContainer" parent="SafeArea/Layout/Window"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleBar" type="PanelContainer" parent="SafeArea/Layout/Window/WindowLayout"]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+theme_type_variation = &"ChromePanel"
+
+[node name="TitleMargin" type="MarginContainer" parent="SafeArea/Layout/Window/WindowLayout/TitleBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="TitleRow" type="HBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin"]
 layout_mode = 2
 
-[node name="AudioSettingsLabel" type="Label" parent="GridContainer/DummyLabel"]
-layout_mode = 0
-offset_left = 54.3869
-offset_top = 102.229
-offset_right = 166.387
-offset_bottom = 125.229
-scale = Vector2(2.12591, 2.12591)
-text = "Audio Settings"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="GridContainer/DummyLabel/AudioSettingsLabel"]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 23.0
-offset_right = 427.0
-offset_bottom = 100.0
-
-[node name="VBoxContainer" type="VBoxContainer" parent="GridContainer/DummyLabel/AudioSettingsLabel/HBoxContainer"]
-layout_mode = 2
-
-[node name="MasterVolumeLabel" type="Label" parent="GridContainer/DummyLabel/AudioSettingsLabel/HBoxContainer/VBoxContainer"]
-layout_mode = 2
-text = "Master Volume"
-
-[node name="MusicVolumeLabel" type="Label" parent="GridContainer/DummyLabel/AudioSettingsLabel/HBoxContainer/VBoxContainer"]
-layout_mode = 2
-text = "Music Volume"
-
-[node name="SoundEffectsVolumeLabel" type="Label" parent="GridContainer/DummyLabel/AudioSettingsLabel/HBoxContainer/VBoxContainer"]
-layout_mode = 2
-text = "Sound Effects Volume"
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="GridContainer/DummyLabel/AudioSettingsLabel/HBoxContainer"]
+[node name="Title" type="Label" parent="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin/TitleRow"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 14
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 30
+text = "Settings"
+vertical_alignment = 1
 
-[node name="MasterVolumeHSlider" type="HSlider" parent="GridContainer/DummyLabel/AudioSettingsLabel/HBoxContainer/VBoxContainer2"]
+[node name="ContentMargin" type="MarginContainer" parent="SafeArea/Layout/Window/WindowLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="AudioSection" type="VBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AudioTitle" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AudioSection"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 32
+text = "Audio"
+
+[node name="MasterRow" type="HBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AudioSection"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AudioSection/MasterRow"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Master volume"
+
+[node name="MasterVolumeHSlider" type="HSlider" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AudioSection/MasterRow"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 max_value = 1.0
 step = 0.05
 
-[node name="MusicVolumeHSlider" type="HSlider" parent="GridContainer/DummyLabel/AudioSettingsLabel/HBoxContainer/VBoxContainer2"]
+[node name="MasterValue" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AudioSection/MasterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "100%"
+horizontal_alignment = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AudioSection"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AudioSection/MusicRow"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Music volume"
+
+[node name="MusicVolumeHSlider" type="HSlider" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AudioSection/MusicRow"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 max_value = 1.0
 step = 0.05
 
-[node name="SoundEffectsVolumeHSlider" type="HSlider" parent="GridContainer/DummyLabel/AudioSettingsLabel/HBoxContainer/VBoxContainer2"]
+[node name="MusicValue" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AudioSection/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "80%"
+horizontal_alignment = 2
+
+[node name="SFXRow" type="HBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AudioSection"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AudioSection/SFXRow"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Sound effects"
+
+[node name="SoundEffectsVolumeHSlider" type="HSlider" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AudioSection/SFXRow"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 max_value = 1.0
 step = 0.05
 
-[node name="DummyLabel2" type="Label" parent="GridContainer"]
+[node name="SFXValue" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/AudioSection/SFXRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "100%"
+horizontal_alignment = 2
+
+[node name="Divider" type="HSeparator" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="."]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 888.0
-offset_right = 816.0
-offset_bottom = 1086.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 36
-text = "Very early prototype.
+[node name="DisplaySection" type="VBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
 
-The layout of the settings menu is temporary."
+[node name="DisplayTitle" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/DisplaySection"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 32
+text = "Display"
 
-[connection signal="pressed" from="EXIT_SETTING" to="." method="_on_exit_setting_pressed"]
+[node name="VSyncRow" type="HBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/DisplaySection"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/DisplaySection/VSyncRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "VSync"
+
+[node name="VSyncCheck" type="CheckButton" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/DisplaySection/VSyncRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "On"
+
+[node name="FrameRateRow" type="HBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/DisplaySection"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/DisplaySection/FrameRateRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "Frame limit"
+
+[node name="FrameRateOption" type="OptionButton" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/DisplaySection/FrameRateRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+
+[node name="Spacer" type="Control" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Footer" type="HBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
+layout_mode = 2
+
+[node name="FooterSpacer" type="Control" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="BackFooterButton" type="Button" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/Footer"]
+custom_minimum_size = Vector2(260, 80)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 30
+text = "Back"
+
+[node name="Taskbar" parent="SafeArea/Layout" instance=ExtResource("3_taskbar")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[connection signal="pressed" from="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/Footer/BackFooterButton" to="." method="_on_back_pressed"]
