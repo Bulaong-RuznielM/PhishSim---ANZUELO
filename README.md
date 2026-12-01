@@ -14,6 +14,8 @@ Godot is not on `PATH` in this environment. Use the console build:
 $env:GODOT_EXE = "C:\Users\Admin\Desktop\PC PROGRAMS\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe"
 ```
 
+Typography uses **Atkinson Hyperlegible Next** and **Atkinson Hyperlegible Mono** under the SIL Open Font License. The license is in `FONTS/AtkinsonHyperlegible/OFL.txt`.
+
 ## Run
 
 Open `project.godot` in Godot, or run:
@@ -26,7 +28,7 @@ The project targets **mobile landscape** at a 1920×1080 reference resolution.
 
 ## Development layout
 
-See [`docs/FOLDER_STRUCTURE.md`](docs/FOLDER_STRUCTURE.md).
+See [`docs/FOLDER_STRUCTURE.md`](docs/FOLDER_STRUCTURE.md) and [`docs/UI_GUIDELINES.md`](docs/UI_GUIDELINES.md).
 
 Active screens live in `game/`. Assets remain in `ASSETS/`, `AUDIO/`, and `FONTS/`. Unfinished prototypes are quarantined in `game/legacy/` behind a `.gdignore`.
 
@@ -45,6 +47,10 @@ Select-String -Path godot_smoke.log -Pattern 'SCRIPT ERROR|ERROR:|Parse Error|Fa
 
 # Foundation regression check (main scene, autoloads, scene loading, GameState reset)
 & $env:GODOT_EXE --headless --path . --script res://tests/verify_foundation.gd
+
+# Task 4 data + interaction checks
+& $env:GODOT_EXE --headless --path . --script res://tests/verify_task_04.gd
+& $env:GODOT_EXE --headless --path . --script res://tests/verify_task_04_flow.gd
 ```
 
 Godot returns exit code 0 even when scripts fail at runtime, so always inspect the log.
@@ -62,4 +68,6 @@ The foundation cleanup has:
 - added working audio-volume persistence in the settings screen
 - quarantined unreachable prototypes in `game/legacy/`
 
-The four core tasks still need their gameplay logic, scoring, progression, and UI rebuilt in later passes.
+Task 4 is now a complete vertical slice: five data-driven URL cases, immediate verdict feedback, a case report, credits, and a persisted best score. It uses the new desktop theme and Atkinson Hyperlegible typography.
+
+Tasks 1–3 still need their gameplay logic, scoring, progression, and UI rebuilt in later passes.

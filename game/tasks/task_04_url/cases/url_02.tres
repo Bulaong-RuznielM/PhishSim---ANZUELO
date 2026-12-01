@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UrlCase" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/tasks/task_04_url/url_case.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+url = "https://goog1e.com/security"
+host = "goog1e.com"
+registered_domain = "goog1e.com"
+page_title = "Sign in – Google Accounts"
+is_phishing = true
+explanation = "This is a look-alike domain: the letter l in google is replaced with the number 1. The real domain is google.com."
+clue = "Look closely at the spelling: goog1e."

@@ -1,26 +1,88 @@
 # res://game/core/game_state.gd
 extends Node
 
-## Cross-scene run state for the current prototype.
-## This is deliberately small for now; persistent progression will live in a
-## dedicated save service when the game loop is rebuilt.
+## Cross-scene run state and the small persistent progression layer used by
+## the first complete task slice.
+
+signal coins_changed(total: int)
+
+const SAVE_PATH := "user://progress.cfg"
+
+var coins: int = 0
+var completed_tasks: Dictionary = {}
+var best_scores: Dictionary = {}
+var last_result: Dictionary = {}
 
 var ads: int = 0
-var task_4_remove_task: Dictionary = {}
-var task_4_interact: Dictionary = {}
-var task_4_interact_email_button: String = ""
 var task_2_remove_task: Dictionary = {}
 var task_2_interact: Dictionary = {}
 var task_2_interact_email_button: String = ""
 
+func _ready() -> void:
+	_load_progress()
+
 func reset_var() -> void:
 	ads = 0
-	task_4_remove_task.clear()
-	task_4_interact.clear()
-	task_4_interact_email_button = ""
 	task_2_remove_task.clear()
 	task_2_interact.clear()
 	task_2_interact_email_button = ""
+
+func complete_task(task_id: String, correct: int, total: int, answers: Array = []) -> int:
+	var first_clear := not bool(completed_tasks.get(task_id, false))
+	var reward := correct * 5
+	if first_clear:
+		reward += 20
+
+	coins += reward
+	completed_tasks[task_id] = true
+	best_scores[task_id] = maxi(int(best_scores.get(task_id, 0)), correct)
+	last_result = {
+		"task_id": task_id,
+		"correct": correct,
+		"total": total,
+		"reward": reward,
+		"first_clear": first_clear,
+		"best_score": best_scores[task_id],
+		"answers": answers,
+	}
+	_save_progress()
+	coins_changed.emit(coins)
+	return reward
+
+func add_coins(amount: int) -> void:
+	if amount == 0:
+		return
+	coins += amount
+	_save_progress()
+	coins_changed.emit(coins)
+
+func reset_progress() -> void:
+	coins = 0
+	completed_tasks.clear()
+	best_scores.clear()
+	last_result.clear()
+	_save_progress()
+	coins_changed.emit(coins)
+
+func _load_progress() -> void:
+	var config := ConfigFile.new()
+	if config.load(SAVE_PATH) != OK:
+		return
+
+	coins = int(config.get_value("progress", "coins", 0))
+	var loaded_completed: Variant = config.get_value("progress", "completed_tasks", {})
+	var loaded_scores: Variant = config.get_value("progress", "best_scores", {})
+	if loaded_completed is Dictionary:
+		completed_tasks = loaded_completed
+	if loaded_scores is Dictionary:
+		best_scores = loaded_scores
+
+func _save_progress() -> void:
+	var config := ConfigFile.new()
+	config.set_value("progress", "coins", coins)
+	config.set_value("progress", "completed_tasks", completed_tasks)
+	config.set_value("progress", "best_scores", best_scores)
+	config.save(SAVE_PATH)
 
 ## Legacy social-profile data used by game/legacy/profile_finder.
 ## Keep it out of the active flow until that challenge is rebuilt.

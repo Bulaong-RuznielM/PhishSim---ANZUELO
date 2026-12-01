@@ -40,14 +40,8 @@ const ACTIVE_SCENES := [
 	"res://game/tasks/task_03_sms/result_lose.tscn",
 	"res://game/tasks/task_03_sms/debrief.tscn",
 	"res://game/tasks/task_04_url/briefing.tscn",
-	"res://game/tasks/task_04_url/challenge.tscn",
-	"res://game/tasks/task_04_url/url_01.tscn",
-	"res://game/tasks/task_04_url/url_02.tscn",
-	"res://game/tasks/task_04_url/url_03.tscn",
-	"res://game/tasks/task_04_url/url_04.tscn",
-	"res://game/tasks/task_04_url/url_05.tscn",
+	"res://game/tasks/task_04_url/play.tscn",
 	"res://game/tasks/task_04_url/result.tscn",
-	"res://game/tasks/task_04_url/debrief.tscn",
 ]
 
 func suite_name() -> String:
@@ -66,14 +60,10 @@ func test_game_state_reset_clears_run_data() -> void:
 	state.ads = 7
 	state.task_2_interact["Email1Task"] = true
 	state.task_2_remove_task["Email1Task"] = true
-	state.task_4_interact["1st URL"] = true
-	state.task_4_remove_task["1st URL"] = true
 
 	state.reset_var()
 
 	assert_eq(state.ads, 0)
 	assert_true(state.task_2_interact.is_empty())
 	assert_true(state.task_2_remove_task.is_empty())
-	assert_true(state.task_4_interact.is_empty())
-	assert_true(state.task_4_remove_task.is_empty())
 	state.free()

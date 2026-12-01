@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UrlCase" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/tasks/task_04_url/url_case.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+url = "https://amazon.com.order-support.net/track"
+host = "amazon.com.order-support.net"
+registered_domain = "order-support.net"
+page_title = "Amazon.com – Order Tracking"
+is_phishing = true
+explanation = "The real registered domain is order-support.net. Amazon.com appears only as a subdomain, which is a common phishing trick."
+clue = "Read the domain from right to left: order-support.net."

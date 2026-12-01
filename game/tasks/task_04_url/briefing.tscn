@@ -1,54 +1,205 @@
-[gd_scene load_steps=4 format=3 uid="uid://n77yvt45bbj2"]
+[gd_scene load_steps=5 format=3]
 
-[ext_resource type="Texture2D" uid="uid://lyui542c83ya" path="res://ASSETS/windows/windows_border - Copy.png" id="1_3vixs"]
-[ext_resource type="Script" path="res://game/tasks/task_04_url/briefing.gd" id="1_rnrn4"]
-[ext_resource type="Theme" uid="uid://dpw6rugitmvrc" path="res://game/ui/themes/task_title_theme.tres" id="2_sl7or"]
+[ext_resource type="Script" path="res://game/tasks/task_04_url/briefing.gd" id="1_briefing"]
+[ext_resource type="Theme" path="res://game/ui/themes/desktop_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://ASSETS/NEW ASSETS/icons/ffffff/transparent/1x1/delapouite/wireframe-globe.png" id="3_icon"]
 
-[node name="Task4ExplanationBefore" type="Control"]
+[sub_resource type="StyleBoxFlat" id="TaskbarPanel"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.952941, 0.94902, 0.945098, 1)
+border_width_top = 1
+border_color = Color(0.784314, 0.776471, 0.768627, 1)
+
+[node name="UrlBriefing" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_rnrn4")
+theme = ExtResource("2_theme")
+script = ExtResource("1_briefing")
 
-[node name="WindowsBorder-Copy" type="Sprite2D" parent="."]
-position = Vector2(960, 540)
-texture = ExtResource("1_3vixs")
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.905882, 0.894118, 0.862745, 1)
 
-[node name="Label" type="Label" parent="."]
-modulate = Color(0, 0, 0, 1)
-layout_mode = 0
-offset_left = 104.0
-offset_top = 144.0
-offset_right = 1832.0
-offset_bottom = 1032.0
-theme = ExtResource("2_sl7or")
-theme_override_font_sizes/font_size = 110
-text = "Check for small differences—misspelled words, strange domains, or odd extensions. Know what a real URL looks like!"
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 16
+
+[node name="Layout" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Window" type="PanelContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="WindowLayout" type="VBoxContainer" parent="SafeArea/Layout/Window"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleBar" type="PanelContainer" parent="SafeArea/Layout/Window/WindowLayout"]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+theme_type_variation = &"ChromePanel"
+
+[node name="TitleMargin" type="MarginContainer" parent="SafeArea/Layout/Window/WindowLayout/TitleBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="TitleRow" type="HBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin/TitleRow"]
+modulate = Color(0.0588235, 0.423529, 0.741176, 1)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 30
+text = "Task briefing"
+vertical_alignment = 1
+
+[node name="DesktopButton" type="Button" parent="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin/TitleRow"]
+custom_minimum_size = Vector2(160, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Desktop"
+
+[node name="ContentMargin" type="MarginContainer" parent="SafeArea/Layout/Window/WindowLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 32
+
+[node name="Content" type="VBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="BodyColumn" type="MarginContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
+custom_minimum_size = Vector2(1200, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/margin_right = 320
+
+[node name="Body" type="VBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/BodyColumn"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Intro" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/BodyColumn/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "You will inspect five URLs. Decide whether each one is legitimate or a phishing attempt. The registered domain is the part just before the path."
 autowrap_mode = 3
 
-[node name="exit" type="Button" parent="."]
-layout_mode = 0
-offset_left = 1792.0
-offset_right = 1920.0
-offset_bottom = 128.0
+[node name="Check1" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/BodyColumn/Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 32
+text = "• Look for look-alike spelling and numbers replacing letters."
+autowrap_mode = 3
 
-[node name="understand" type="Button" parent="."]
-layout_mode = 0
-offset_left = 664.0
-offset_top = 848.0
-offset_right = 1221.0
-offset_bottom = 959.0
-theme_override_font_sizes/font_size = 75
-text = "I UNDERSTAND"
+[node name="Check2" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/BodyColumn/Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 32
+text = "• Watch for a familiar brand name used as a subdomain."
+autowrap_mode = 3
 
-[node name="Timer" type="Timer" parent="."]
-wait_time = 60.0
-one_shot = true
-autostart = true
+[node name="Check3" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/BodyColumn/Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 32
+text = "• Your answer is final for each case."
+autowrap_mode = 3
 
-[connection signal="pressed" from="exit" to="." method="_on_exit_pressed"]
-[connection signal="pressed" from="understand" to="." method="_on_understand_pressed"]
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[node name="Spacer" type="Control" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Footer" type="HBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="FooterSpacer" type="Control" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="StartButton" type="Button" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/Footer"]
+custom_minimum_size = Vector2(260, 80)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 30
+text = "Start task"
+
+[node name="Taskbar" type="PanelContainer" parent="SafeArea/Layout"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+theme_override_styles/panel = SubResource("TaskbarPanel")
+
+[node name="TaskbarMargin" type="MarginContainer" parent="SafeArea/Layout/Taskbar"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+
+[node name="TaskbarRow" type="HBoxContainer" parent="SafeArea/Layout/Taskbar/TaskbarMargin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="WorkstationLabel" type="Label" parent="SafeArea/Layout/Taskbar/TaskbarMargin/TaskbarRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 24
+text = "ANZUELO Workstation"
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="SafeArea/Layout/Taskbar/TaskbarMargin/TaskbarRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CreditsLabel" type="Label" parent="SafeArea/Layout/Taskbar/TaskbarMargin/TaskbarRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 24
+text = "Credits 0"
+vertical_alignment = 1
+
+[connection signal="pressed" from="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin/TitleRow/DesktopButton" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/Footer/StartButton" to="." method="_on_start_pressed"]

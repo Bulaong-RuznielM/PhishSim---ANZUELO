@@ -1,45 +1,218 @@
-[gd_scene load_steps=4 format=3 uid="uid://dcd4cwr01sfmi"]
+[gd_scene load_steps=5 format=3]
 
-[ext_resource type="Script" path="res://game/tasks/task_04_url/result.gd" id="1_24aof"]
-[ext_resource type="Texture2D" uid="uid://qfdp5lhuq2qv" path="res://ASSETS/Upgrade/items_border.png" id="2_hiba8"]
-[ext_resource type="Texture2D" uid="uid://dytgv17hkdxr8" path="res://ASSETS/Task/task_button.png" id="3_rhu7x"]
+[ext_resource type="Script" path="res://game/tasks/task_04_url/result.gd" id="1_result"]
+[ext_resource type="Theme" path="res://game/ui/themes/desktop_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://ASSETS/NEW ASSETS/icons/ffffff/transparent/1x1/delapouite/wireframe-globe.png" id="3_icon"]
 
-[node name="ScamReport" type="Node2D"]
-script = ExtResource("1_24aof")
+[sub_resource type="StyleBoxFlat" id="TaskbarPanel"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.952941, 0.94902, 0.945098, 1)
+border_width_top = 1
+border_color = Color(0.784314, 0.776471, 0.768627, 1)
 
-[node name="ItemsBorder" type="Sprite2D" parent="."]
-position = Vector2(979, 243)
-rotation = -1.57113
-scale = Vector2(0.65959, 1.23011)
-texture = ExtResource("2_hiba8")
+[node name="UrlResult" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_result")
 
-[node name="TaskButton" type="Sprite2D" parent="ItemsBorder"]
-position = Vector2(-144.149, 193.453)
-rotation = 1.57142
-scale = Vector2(0.422909, 0.676096)
-skew = -0.000443459
-texture = ExtResource("3_rhu7x")
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.905882, 0.894118, 0.862745, 1)
 
-[node name="Task4_Report" type="Button" parent="ItemsBorder/TaskButton"]
-offset_left = -222.0
-offset_top = -56.0
-offset_right = 222.0
-offset_bottom = 56.0
-text = "Continue"
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 16
 
-[node name="Label" type="Label" parent="ItemsBorder/TaskButton"]
-modulate = Color(0.256493, 0.207411, 0.713681, 1)
-anchors_preset = -1
-anchor_left = -30.844
-anchor_top = -13.546
-anchor_right = -30.844
-anchor_bottom = -13.546
-offset_left = 12631.8
-offset_top = 1104.46
-offset_right = 13929.8
-offset_bottom = 1302.46
-theme_override_font_sizes/font_size = 145
-text = "REPORT RECEIVED!"
-horizontal_alignment = 1
+[node name="Layout" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 12
 
-[connection signal="pressed" from="ItemsBorder/TaskButton/Task4_Report" to="." method="_on_task_4_report_pressed"]
+[node name="Window" type="PanelContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="WindowLayout" type="VBoxContainer" parent="SafeArea/Layout/Window"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleBar" type="PanelContainer" parent="SafeArea/Layout/Window/WindowLayout"]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+theme_type_variation = &"ChromePanel"
+
+[node name="TitleMargin" type="MarginContainer" parent="SafeArea/Layout/Window/WindowLayout/TitleBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="TitleRow" type="HBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin/TitleRow"]
+modulate = Color(0.0588235, 0.423529, 0.741176, 1)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="SafeArea/Layout/Window/WindowLayout/TitleBar/TitleMargin/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 30
+text = "Security report"
+vertical_alignment = 1
+
+[node name="ContentMargin" type="MarginContainer" parent="SafeArea/Layout/Window/WindowLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SummaryRow" type="HBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SummaryLabel" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/SummaryRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 48
+text = "4 of 5 correct"
+
+[node name="SummarySpacer" type="Control" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/SummaryRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="RewardLabel" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/SummaryRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.054902, 0.439216, 0.054902, 1)
+theme_override_font_sizes/font_size = 30
+text = "+40 credits"
+vertical_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 30
+text = "Strong work. One more careful check would make this perfect."
+autowrap_mode = 3
+
+[node name="Rows" type="VBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="Footer" type="PanelContainer" parent="SafeArea/Layout/Window/WindowLayout"]
+layout_mode = 2
+theme_type_variation = &"ChromePanel"
+
+[node name="FooterMargin" type="MarginContainer" parent="SafeArea/Layout/Window/WindowLayout/Footer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="FooterRow" type="HBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/Footer/FooterMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="FooterSpacer" type="Control" parent="SafeArea/Layout/Window/WindowLayout/Footer/FooterMargin/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="RetryButton" type="Button" parent="SafeArea/Layout/Window/WindowLayout/Footer/FooterMargin/FooterRow"]
+custom_minimum_size = Vector2(240, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Try again"
+
+[node name="DesktopButton" type="Button" parent="SafeArea/Layout/Window/WindowLayout/Footer/FooterMargin/FooterRow"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 30
+text = "Return to desktop"
+
+[node name="Taskbar" type="PanelContainer" parent="SafeArea/Layout"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+theme_override_styles/panel = SubResource("TaskbarPanel")
+
+[node name="TaskbarMargin" type="MarginContainer" parent="SafeArea/Layout/Taskbar"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+
+[node name="TaskbarRow" type="HBoxContainer" parent="SafeArea/Layout/Taskbar/TaskbarMargin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="WorkstationLabel" type="Label" parent="SafeArea/Layout/Taskbar/TaskbarMargin/TaskbarRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 24
+text = "ANZUELO Workstation"
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="SafeArea/Layout/Taskbar/TaskbarMargin/TaskbarRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="SafeArea/Layout/Taskbar/TaskbarMargin/TaskbarRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 24
+text = "Task complete"
+vertical_alignment = 1
+
+[node name="TotalCreditsLabel" type="Label" parent="SafeArea/Layout/Taskbar/TaskbarMargin/TaskbarRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 24
+text = "Credits 0"
+vertical_alignment = 1
+
+[connection signal="pressed" from="SafeArea/Layout/Window/WindowLayout/Footer/FooterMargin/FooterRow/RetryButton" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="SafeArea/Layout/Window/WindowLayout/Footer/FooterMargin/FooterRow/DesktopButton" to="." method="_on_desktop_pressed"]

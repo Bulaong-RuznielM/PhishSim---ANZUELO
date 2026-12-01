@@ -1,0 +1,427 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/tasks/task_04_url/play.gd" id="1_play"]
+[ext_resource type="Theme" path="res://game/ui/themes/desktop_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://ASSETS/NEW ASSETS/icons/ffffff/transparent/1x1/delapouite/wireframe-globe.png" id="3_icon"]
+
+[sub_resource type="StyleBoxFlat" id="AddressBar"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.784314, 0.776471, 0.768627, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="PageField"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.976471, 0.976471, 0.976471, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.784314, 0.776471, 0.768627, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="TaskbarPanel"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.952941, 0.94902, 0.945098, 1)
+border_width_top = 1
+border_color = Color(0.784314, 0.776471, 0.768627, 1)
+
+[sub_resource type="StyleBoxFlat" id="DialogPanel"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.784314, 0.776471, 0.768627, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.2)
+shadow_size = 16
+shadow_offset = Vector2(0, 8)
+
+[node name="UrlChallenge" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_play")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.905882, 0.894118, 0.862745, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 16
+
+[node name="Layout" type="VBoxContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BrowserWindow" type="PanelContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="WindowLayout" type="VBoxContainer" parent="SafeArea/Layout/BrowserWindow"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleBar" type="PanelContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout"]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+theme_type_variation = &"ChromePanel"
+
+[node name="TitleMargin" type="MarginContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout/TitleBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="TitleRow" type="HBoxContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout/TitleBar/TitleMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BrowserIcon" type="TextureRect" parent="SafeArea/Layout/BrowserWindow/WindowLayout/TitleBar/TitleMargin/TitleRow"]
+modulate = Color(0.0588235, 0.423529, 0.741176, 1)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BrowserTitle" type="Label" parent="SafeArea/Layout/BrowserWindow/WindowLayout/TitleBar/TitleMargin/TitleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 30
+text = "Sign in – Google Accounts"
+vertical_alignment = 1
+
+[node name="DesktopButton" type="Button" parent="SafeArea/Layout/BrowserWindow/WindowLayout/TitleBar/TitleMargin/TitleRow"]
+custom_minimum_size = Vector2(160, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Desktop"
+
+[node name="AddressBarMargin" type="MarginContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="AddressBar" type="PanelContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout/AddressBarMargin"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("AddressBar")
+
+[node name="AddressMargin" type="MarginContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout/AddressBarMargin/AddressBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="UrlLabel" type="Label" parent="SafeArea/Layout/BrowserWindow/WindowLayout/AddressBarMargin/AddressBar/AddressMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MonoLabel"
+theme_override_font_sizes/font_size = 34
+text = "https://accounts.google.com/signin"
+vertical_alignment = 1
+
+[node name="PageArea" type="PanelContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("AddressBar")
+
+[node name="PageCenter" type="CenterContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout/PageArea"]
+layout_mode = 2
+
+[node name="SignIn" type="VBoxContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout/PageArea/PageCenter"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="PageLogo" type="TextureRect" parent="SafeArea/Layout/BrowserWindow/WindowLayout/PageArea/PageCenter/SignIn"]
+modulate = Color(0.0588235, 0.423529, 0.741176, 1)
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+texture = ExtResource("3_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PageTitle" type="Label" parent="SafeArea/Layout/BrowserWindow/WindowLayout/PageArea/PageCenter/SignIn"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 44
+text = "Sign in"
+horizontal_alignment = 1
+
+[node name="EmailField" type="PanelContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout/PageArea/PageCenter/SignIn"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("PageField")
+
+[node name="EmailFieldMargin" type="MarginContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout/PageArea/PageCenter/SignIn/EmailField"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="EmailFieldLabel" type="Label" parent="SafeArea/Layout/BrowserWindow/WindowLayout/PageArea/PageCenter/SignIn/EmailField/EmailFieldMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 28
+text = "name@company.com"
+vertical_alignment = 1
+
+[node name="PageNextButton" type="Button" parent="SafeArea/Layout/BrowserWindow/WindowLayout/PageArea/PageCenter/SignIn"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+disabled = true
+text = "Next"
+
+[node name="ActionBar" type="PanelContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout"]
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+theme_type_variation = &"ChromePanel"
+
+[node name="ActionMargin" type="MarginContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout/ActionBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 14
+
+[node name="ActionRow" type="HBoxContainer" parent="SafeArea/Layout/BrowserWindow/WindowLayout/ActionBar/ActionMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PromptLabel" type="Label" parent="SafeArea/Layout/BrowserWindow/WindowLayout/ActionBar/ActionMargin/ActionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 34
+text = "Is this page safe to sign in?"
+vertical_alignment = 1
+
+[node name="LegitButton" type="Button" parent="SafeArea/Layout/BrowserWindow/WindowLayout/ActionBar/ActionMargin/ActionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Legitimate"
+
+[node name="PhishingButton" type="Button" parent="SafeArea/Layout/BrowserWindow/WindowLayout/ActionBar/ActionMargin/ActionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Phishing"
+
+[node name="Taskbar" type="PanelContainer" parent="SafeArea/Layout"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+theme_override_styles/panel = SubResource("TaskbarPanel")
+
+[node name="TaskbarMargin" type="MarginContainer" parent="SafeArea/Layout/Taskbar"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+
+[node name="TaskbarRow" type="HBoxContainer" parent="SafeArea/Layout/Taskbar/TaskbarMargin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="WorkstationLabel" type="Label" parent="SafeArea/Layout/Taskbar/TaskbarMargin/TaskbarRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 24
+text = "ANZUELO Workstation"
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="SafeArea/Layout/Taskbar/TaskbarMargin/TaskbarRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CaseLabel" type="Label" parent="SafeArea/Layout/Taskbar/TaskbarMargin/TaskbarRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 24
+text = "Case 1 of 5"
+vertical_alignment = 1
+
+[node name="CreditsLabel" type="Label" parent="SafeArea/Layout/Taskbar/TaskbarMargin/TaskbarRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 24
+text = "Credits 0"
+vertical_alignment = 1
+
+[node name="FeedbackOverlay" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scrim" type="ColorRect" parent="FeedbackOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.35)
+
+[node name="DialogCenter" type="CenterContainer" parent="FeedbackOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dialog" type="PanelContainer" parent="FeedbackOverlay/DialogCenter"]
+custom_minimum_size = Vector2(1120, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("DialogPanel")
+
+[node name="DialogLayout" type="VBoxContainer" parent="FeedbackOverlay/DialogCenter/Dialog"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="DialogTitleBar" type="PanelContainer" parent="FeedbackOverlay/DialogCenter/Dialog/DialogLayout"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_type_variation = &"ChromePanel"
+
+[node name="DialogTitleMargin" type="MarginContainer" parent="FeedbackOverlay/DialogCenter/Dialog/DialogLayout/DialogTitleBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="DialogTitle" type="Label" parent="FeedbackOverlay/DialogCenter/Dialog/DialogLayout/DialogTitleBar/DialogTitleMargin"]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 30
+text = "Security check"
+vertical_alignment = 1
+
+[node name="DialogBodyMargin" type="MarginContainer" parent="FeedbackOverlay/DialogCenter/Dialog/DialogLayout"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="DialogBody" type="VBoxContainer" parent="FeedbackOverlay/DialogCenter/Dialog/DialogLayout/DialogBodyMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="VerdictLabel" type="Label" parent="FeedbackOverlay/DialogCenter/Dialog/DialogLayout/DialogBodyMargin/DialogBody"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+theme_override_font_sizes/font_size = 40
+text = "Correct: Phishing"
+
+[node name="ReasonLabel" type="Label" parent="FeedbackOverlay/DialogCenter/Dialog/DialogLayout/DialogBodyMargin/DialogBody"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+autowrap_mode = 3
+
+[node name="ClueLabel" type="Label" parent="FeedbackOverlay/DialogCenter/Dialog/DialogLayout/DialogBodyMargin/DialogBody"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.360784, 0.360784, 1)
+theme_override_font_sizes/font_size = 28
+autowrap_mode = 3
+
+[node name="DialogFooter" type="PanelContainer" parent="FeedbackOverlay/DialogCenter/Dialog/DialogLayout"]
+layout_mode = 2
+theme_type_variation = &"ChromePanel"
+
+[node name="FooterMargin" type="MarginContainer" parent="FeedbackOverlay/DialogCenter/Dialog/DialogLayout/DialogFooter"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="FooterRow" type="HBoxContainer" parent="FeedbackOverlay/DialogCenter/Dialog/DialogLayout/DialogFooter/FooterMargin"]
+layout_mode = 2
+
+[node name="FooterSpacer" type="Control" parent="FeedbackOverlay/DialogCenter/Dialog/DialogLayout/DialogFooter/FooterMargin/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="NextButton" type="Button" parent="FeedbackOverlay/DialogCenter/Dialog/DialogLayout/DialogFooter/FooterMargin/FooterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 80)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 30
+text = "Next case"
+
+[connection signal="pressed" from="SafeArea/Layout/BrowserWindow/WindowLayout/TitleBar/TitleMargin/TitleRow/DesktopButton" to="." method="_on_desktop_pressed"]
+[connection signal="pressed" from="SafeArea/Layout/BrowserWindow/WindowLayout/ActionBar/ActionMargin/ActionRow/LegitButton" to="." method="_on_legit_pressed"]
+[connection signal="pressed" from="SafeArea/Layout/BrowserWindow/WindowLayout/ActionBar/ActionMargin/ActionRow/PhishingButton" to="." method="_on_phishing_pressed"]
+[connection signal="pressed" from="FeedbackOverlay/DialogCenter/Dialog/DialogLayout/DialogFooter/FooterMargin/FooterRow/NextButton" to="." method="_on_next_pressed"]

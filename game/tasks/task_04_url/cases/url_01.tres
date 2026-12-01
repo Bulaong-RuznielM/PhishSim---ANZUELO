@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UrlCase" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/tasks/task_04_url/url_case.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+url = "https://accounts.google.com/signin"
+host = "accounts.google.com"
+registered_domain = "google.com"
+page_title = "Sign in – Google Accounts"
+is_phishing = false
+explanation = "This is a real Google sign-in address. The registered domain is google.com, and accounts is a legitimate subdomain."
+clue = "The registered domain is google.com."

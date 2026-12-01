@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UrlCase" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/tasks/task_04_url/url_case.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+url = "https://github.com/ANZUELO-PhishSim"
+host = "github.com"
+registered_domain = "github.com"
+page_title = "GitHub – ANZUELO PhishSim"
+is_phishing = false
+explanation = "This is a normal GitHub project address. The registered domain is github.com and the rest is a page path."
+clue = "The domain is github.com; the path can contain almost anything."

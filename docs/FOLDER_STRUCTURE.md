@@ -19,7 +19,7 @@ res://
 │   │   ├── task_03_sms/      # SMS triage
 │   │   └── task_04_url/      # URL analysis
 │   ├── tutorial/             # five tutorial slides
-│   ├── ui/themes/            # shared UI themes
+│   ├── ui/themes/            # shared desktop/task themes
 │   ├── upgrades/             # upgrade shop
 │   └── legacy/               # unfinished prototypes, ignored by Godot
 ├── ASSETS/                   # art, icons, cutscenes, tutorial images
