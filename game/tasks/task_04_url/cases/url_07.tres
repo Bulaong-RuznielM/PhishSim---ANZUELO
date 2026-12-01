@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UrlCase" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/tasks/task_04_url/url_case.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+url = "https://netflix.account-billing.com/update"
+host = "netflix.account-billing.com"
+registered_domain = "account-billing.com"
+page_title = "Netflix – Update Billing"
+is_phishing = true
+explanation = "The registered domain is account-billing.com. Netflix appears only as a subdomain, so this is not a Netflix page."
+clue = "Read the domain from the right: account-billing.com."

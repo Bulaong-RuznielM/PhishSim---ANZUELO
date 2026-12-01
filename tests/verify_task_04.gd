@@ -19,12 +19,15 @@ func _run() -> void:
 	root.add_child(challenge)
 	await process_frame
 
-	if challenge._cases.size() != 5:
-		printerr("FAIL: expected 5 URL cases, got %d" % challenge._cases.size())
+	if challenge._cases.size() != 10:
+		printerr("FAIL: expected 10 URL cases, got %d" % challenge._cases.size())
 		failures += 1
 
-	var expected_phishing := [false, true, false, true, false]
-	var expected_domains := ["google.com", "goog1e.com", "amazon.com", "order-support.net", "github.com"]
+	var expected_phishing := [false, true, false, true, false, false, true, false, true, true]
+	var expected_domains := [
+		"google.com", "goog1e.com", "amazon.com", "order-support.net", "github.com",
+		"netflix.com", "account-billing.com", "microsoftonline.com", "security-check.info", "arnazon.com",
+	]
 	for index in range(mini(challenge._cases.size(), expected_phishing.size())):
 		if challenge._cases[index].is_phishing != expected_phishing[index]:
 			printerr("FAIL: unexpected verdict for case %d" % index)

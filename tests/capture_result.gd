@@ -7,20 +7,25 @@ func _run() -> void:
 	await process_frame
 	var game_state := root.get_node_or_null("GameState")
 	if game_state != null:
-		game_state.coins = 40
+		game_state.coins = 65
 		game_state.last_result = {
 			"task_id": "task_04_url",
-			"correct": 4,
-			"total": 5,
-			"reward": 40,
+			"correct": 9,
+			"total": 10,
+			"reward": 65,
 			"first_clear": true,
-			"best_score": 4,
+			"best_score": 9,
 			"answers": [
 				{"url": "https://accounts.google.com/signin", "is_phishing": false, "correct": true, "clue": "The registered domain is google.com."},
 				{"url": "https://goog1e.com/security", "is_phishing": true, "correct": true, "clue": "The letter l is replaced by the digit 1."},
 				{"url": "https://www.amazon.com/orders", "is_phishing": false, "correct": true, "clue": "The registered domain is amazon.com."},
 				{"url": "https://amazon.com.order-support.net/track", "is_phishing": true, "correct": false, "clue": "Read the domain from the right: order-support.net."},
 				{"url": "https://github.com/ANZUELO-PhishSim", "is_phishing": false, "correct": true, "clue": "The registered domain is github.com."},
+				{"url": "https://www.netflix.com/account", "is_phishing": false, "correct": true, "clue": "The registered domain is netflix.com."},
+				{"url": "https://netflix.account-billing.com/update", "is_phishing": true, "correct": true, "clue": "The registered domain is account-billing.com."},
+				{"url": "https://login.microsoftonline.com/common/oauth2/authorize", "is_phishing": false, "correct": true, "clue": "The registered domain is microsoftonline.com."},
+				{"url": "https://microsoft.com.security-check.info/verify", "is_phishing": true, "correct": true, "clue": "The registered domain is security-check.info."},
+				{"url": "https://www.arnazon.com/orders", "is_phishing": true, "correct": true, "clue": "Look closely: arnazon, not amazon."},
 			],
 		}
 	var packed := load("res://game/tasks/task_04_url/result.tscn") as PackedScene

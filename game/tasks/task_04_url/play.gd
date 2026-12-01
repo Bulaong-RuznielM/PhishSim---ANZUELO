@@ -9,6 +9,11 @@ const CASE_PATHS := [
 	"res://game/tasks/task_04_url/cases/url_03.tres",
 	"res://game/tasks/task_04_url/cases/url_04.tres",
 	"res://game/tasks/task_04_url/cases/url_05.tres",
+	"res://game/tasks/task_04_url/cases/url_06.tres",
+	"res://game/tasks/task_04_url/cases/url_07.tres",
+	"res://game/tasks/task_04_url/cases/url_08.tres",
+	"res://game/tasks/task_04_url/cases/url_09.tres",
+	"res://game/tasks/task_04_url/cases/url_10.tres",
 ]
 const SUCCESS_COLOR := Color(0.054902, 0.439216, 0.054902, 1)
 const DANGER_COLOR := Color(0.694118, 0.054902, 0.109804, 1)

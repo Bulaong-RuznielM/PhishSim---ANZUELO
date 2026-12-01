@@ -68,6 +68,6 @@ The foundation cleanup has:
 - added working audio-volume persistence in the settings screen
 - quarantined unreachable prototypes in `game/legacy/`
 
-Task 4 is now a complete vertical slice: five data-driven URL cases, immediate verdict feedback, a case report, credits, and a persisted best score. It uses the new desktop theme and Atkinson Hyperlegible typography.
+Task 4 is now a complete vertical slice: ten data-driven URL cases, immediate verdict feedback, a case report, credits, and a persisted best score. It uses the new desktop theme and Atkinson Hyperlegible typography.
 
 Tasks 1–3 still need their gameplay logic, scoring, progression, and UI rebuilt in later passes.

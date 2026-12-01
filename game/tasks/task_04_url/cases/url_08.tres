@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UrlCase" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/tasks/task_04_url/url_case.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+url = "https://login.microsoftonline.com/common/oauth2/authorize"
+host = "login.microsoftonline.com"
+registered_domain = "microsoftonline.com"
+page_title = "Sign in to your account"
+is_phishing = false
+explanation = "This is a real Microsoft sign-in host. The registered domain is microsoftonline.com."
+clue = "The registered domain is microsoftonline.com."

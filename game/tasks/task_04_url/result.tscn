@@ -132,10 +132,15 @@ theme_override_font_sizes/font_size = 30
 text = "Strong work. One more careful check would make this perfect."
 autowrap_mode = 3
 
-[node name="Rows" type="VBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
-unique_name_in_owner = true
+[node name="ResultsScroll" type="ScrollContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content"]
 layout_mode = 2
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/ResultsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 0
 
 [node name="Footer" type="PanelContainer" parent="SafeArea/Layout/Window/WindowLayout"]

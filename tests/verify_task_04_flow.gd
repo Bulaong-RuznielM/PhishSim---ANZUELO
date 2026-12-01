@@ -34,17 +34,17 @@ func _run() -> void:
 	await process_frame
 
 	var result: Dictionary = game_state.last_result
-	if int(result.get("correct", 0)) != 5:
-		printerr("FAIL: perfect flow did not record 5 correct answers")
+	if int(result.get("correct", 0)) != 10:
+		printerr("FAIL: perfect flow did not record 10 correct answers")
 		failures += 1
-	if int(result.get("total", 0)) != 5:
-		printerr("FAIL: perfect flow did not record 5 total answers")
+	if int(result.get("total", 0)) != 10:
+		printerr("FAIL: perfect flow did not record 10 total answers")
 		failures += 1
-	if int(result.get("reward", 0)) != 45:
-		printerr("FAIL: perfect flow reward should be 45")
+	if int(result.get("reward", 0)) != 70:
+		printerr("FAIL: perfect flow reward should be 70")
 		failures += 1
 	var answers: Array = result.get("answers", [])
-	if answers.size() != 5:
+	if answers.size() != 10:
 		printerr("FAIL: perfect flow did not retain all answers")
 		failures += 1
 	if not game_state.completed_tasks.has("task_04_url"):

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UrlCase" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/tasks/task_04_url/url_case.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+url = "https://www.arnazon.com/orders"
+host = "www.arnazon.com"
+registered_domain = "arnazon.com"
+page_title = "Amazon.com – Your Orders"
+is_phishing = true
+explanation = "This is a look-alike domain. Arnazon uses the letters rn where Amazon uses m. The real domain is amazon.com."
+clue = "Look closely: arnazon, not amazon."

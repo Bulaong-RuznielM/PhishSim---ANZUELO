@@ -120,7 +120,7 @@ theme_override_constants/separation = 18
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
-text = "You will inspect five URLs. Decide whether each one is legitimate or a phishing attempt. The registered domain is the part just before the path."
+text = "You will inspect ten URLs. Decide whether each one is legitimate or a phishing attempt. The registered domain is the part just before the path."
 autowrap_mode = 3
 
 [node name="Check1" type="Label" parent="SafeArea/Layout/Window/WindowLayout/ContentMargin/Content/BodyColumn/Body"]

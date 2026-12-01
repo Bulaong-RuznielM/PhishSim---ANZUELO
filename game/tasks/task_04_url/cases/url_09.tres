@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UrlCase" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/tasks/task_04_url/url_case.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+url = "https://microsoft.com.security-check.info/verify"
+host = "microsoft.com.security-check.info"
+registered_domain = "security-check.info"
+page_title = "Microsoft account verification"
+is_phishing = true
+explanation = "The registered domain is security-check.info. Microsoft.com is only a subdomain here, not the website owner."
+clue = "The registered domain is security-check.info."
