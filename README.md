@@ -26,6 +26,8 @@ PhishSim is an educational game built by ANZUELO. It turns phishing training int
   <img src="docs/screenshots/06-desktop-hub-light.png" width="49%" alt="The PhishSim desktop hub in light mode">
 </p>
 
+*Screenshots are from the current build.*
+
 ## Current state
 
 PhishSim is an **active prototype**, not a finished release. The desktop shell and one complete task are ready to play and review.
@@ -49,15 +51,14 @@ PhishSim is an **active prototype**, not a finished release. The desktop shell a
 
 The game is built with **Godot 4.7.2** using GDScript.
 
-1. Open `project.godot` in Godot 4.7.2.
-2. Press **Play**.
-3. Or run it from a terminal, if `godot` is on your PATH:
+1. Open `project.godot` in Godot 4.7.2 and press **Play**.
+2. If `godot` is on your PATH, you can also run:
 
 ```powershell
 godot --path .
 ```
 
-The project uses a 1920×1080 reference resolution and targets mobile landscape.
+The project uses a 1920×1080 reference resolution and targets mobile landscape. Fullscreen is enabled by default.
 
 ## Built with
 
