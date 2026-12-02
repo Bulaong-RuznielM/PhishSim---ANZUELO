@@ -1,81 +1,79 @@
 # PhishSim
 
-PhishSim is an educational phishing-awareness game built by ANZUELO. Players practise recognising suspicious pop-ups, emails, SMS messages, and URLs in a safe simulated environment.
+**A desktop-style phishing-awareness game.** Step into a simulated workstation, read the clues, and learn to spot the fake before it catches you.
 
-## Requirements
+PhishSim is an educational game built by ANZUELO. It turns phishing training into a short, playable story: watch the setup, learn the tools, then work through realistic security tasks in a familiar desktop interface.
 
-- Godot **4.7.2** (mobile renderer)
-- Windows for the local toolchain in this repository
-- Python 3.13 (`py -3`) for the project checker
+![The PhishSim desktop hub in dark mode](docs/screenshots/02-desktop-hub-dark.png)
 
-Godot is not on `PATH` in this environment. Use the console build:
+## What you do
 
-```powershell
-$env:GODOT_EXE = "C:\Users\Admin\Desktop\PC PROGRAMS\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe"
-```
+- Start at a fictional workstation with a story, a guided tutorial, and a desktop full of apps.
+- Inspect realistic URLs, messages, and pages for the details that give a phishing attempt away.
+- Get an immediate verdict and a plain-language explanation of the clue you missed or spotted.
+- Finish with a security report, earn credits, and try to beat your best score.
+- Switch between dark and light desktop themes at any time.
 
-Typography uses **Atkinson Hyperlegible Next** and **Atkinson Hyperlegible Mono** under the SIL Open Font License. The license is in `FONTS/AtkinsonHyperlegible/OFL.txt`.
+## Screenshots
 
-## Run
+<p align="center">
+  <img src="docs/screenshots/03-url-challenge-dark.png" width="49%" alt="A simulated browser challenge asking whether a URL is legitimate">
+  <img src="docs/screenshots/04-feedback-dark.png" width="49%" alt="Correct-answer feedback explaining a look-alike domain">
+</p>
 
-Open `project.godot` in Godot, or run:
-
-```powershell
-& $env:GODOT_EXE --path .
-```
-
-The project targets **mobile landscape** at a 1920×1080 reference resolution.
-
-## Development layout
-
-See [`docs/GAME.md`](docs/GAME.md) first. It is the fast-start architecture and status guide. Also see [`docs/FOLDER_STRUCTURE.md`](docs/FOLDER_STRUCTURE.md), [`docs/UI_GUIDELINES.md`](docs/UI_GUIDELINES.md), and [`docs/SCREEN_TEARING.md`](docs/SCREEN_TEARING.md).
-
-Active screens live in `game/`. Assets remain in `ASSETS/`, `AUDIO/`, and `FONTS/`. Unfinished prototypes are quarantined in `game/legacy/` behind a `.gdignore`.
-
-## Verify before committing
-
-```powershell
-# Broken paths, missing UIDs, case-sensitive path errors
-py -3 .opencode/skills/godot-nodes-scenes/scripts/check_godot_project.py . --json
-
-# Import / refresh the editor cache
-& $env:GODOT_EXE --headless --path . --import
-
-# Run the main scene and fail on script errors
-& $env:GODOT_EXE --headless --path . --fixed-fps 60 --quit-after 300 2>&1 | Tee-Object -FilePath godot_smoke.log
-Select-String -Path godot_smoke.log -Pattern 'SCRIPT ERROR|ERROR:|Parse Error|Failed to load'
-
-# Foundation regression check (main scene, autoloads, scene loading, GameState reset)
-& $env:GODOT_EXE --headless --path . --script res://tests/verify_foundation.gd
-
-# Settings-file integrity (audio, display, and appearance sections coexist)
-& $env:GODOT_EXE --headless --path . --script res://tests/verify_settings.gd
-
-# Task 4 data + interaction checks
-& $env:GODOT_EXE --headless --path . --script res://tests/verify_task_04.gd
-& $env:GODOT_EXE --headless --path . --script res://tests/verify_task_04_flow.gd
-
-# Desktop shell, menu, task list, story, and tutorial wiring
-& $env:GODOT_EXE --headless --path . --script res://tests/verify_ui_shell.gd
-```
-
-Godot returns exit code 0 even when scripts fail at runtime, so always inspect the log.
+<p align="center">
+  <img src="docs/screenshots/05-story-dark.png" width="49%" alt="An illustrated story slide from PhishSim">
+  <img src="docs/screenshots/06-desktop-hub-light.png" width="49%" alt="The PhishSim desktop hub in light mode">
+</p>
 
 ## Current state
 
-The foundation cleanup has:
+PhishSim is an **active prototype**, not a finished release. The desktop shell and one complete task are ready to play and review.
 
-- restored a runnable project
-- renamed the `Global` autoload to `GameState`
-- removed unused `TaskGlobal` and `GlobalData` autoloads
-- moved active scenes and scripts into `game/`
-- removed editor crash backups, an old `.pck`, and unused large media
-- fixed broken scene paths, stale script references, and visible copy typos
-- added working audio-volume persistence in the settings screen
-- quarantined unreachable prototypes in `game/legacy/`
+**Playable now**
 
-The menu, desktop hub, task selector, settings, upgrades, story viewer, training re-entry window, and live tutorial tour use the desktop theme and Atkinson Hyperlegible typography. Dark mode is the default; the Settings app switches to a fully designed light mode. The wallpaper is procedural and theme-aware. The intro video has a Skip button, and display settings expose VSync and a frame limit.
+- Intro video with skip, a seven-slide illustrated story, and a five-step desktop tutorial.
+- Desktop hub, task list, settings, and a Training app for replaying the story or tutorial.
+- **Task 4 — URL Analysis:** ten data-driven cases, immediate feedback, a security report, credits, and a persisted best score.
+- Dark mode by default, a fully designed light mode, audio volume, VSync, and frame-limit settings.
 
-Task 4 is a complete vertical slice: ten data-driven URL cases, immediate verdict feedback, a case report, credits, and a persisted best score.
+**Not finished yet**
 
-Tasks 1–3 still need their gameplay logic, scoring, progression, and UI rebuilt in later passes. See `docs/GAME.md` for the current architecture and the next work.
+- **Tasks 1–3 are still prototypes.** Pop-up Defense, Email Triage, and SMS Triage open their older scenes and have not yet been rebuilt with the new UI, scoring, and report flow.
+- **The upgrades shop is a locked preview.** There is no shop progression or upgrade gameplay yet.
+- **Task 4 is the only complete task slice.** The other tasks need the same treatment.
+- **Mobile and tearing checks are pending.** The game is designed for mobile landscape, but 20:9 devices, Android export, and the physical screen-tearing fix still need testing on real hardware.
+- **Polish and accessibility are ongoing.** Content, audio, and a full accessibility pass are still being worked on.
+
+## Try it
+
+The game is built with **Godot 4.7.2** using GDScript.
+
+1. Open `project.godot` in Godot 4.7.2.
+2. Press **Play**.
+3. Or run it from a terminal, if `godot` is on your PATH:
+
+```powershell
+godot --path .
+```
+
+The project uses a 1920×1080 reference resolution and targets mobile landscape.
+
+## Built with
+
+- **Godot 4.7.2** and GDScript
+- **Atkinson Hyperlegible Next** and **Atkinson Hyperlegible Mono** (SIL Open Font License)
+- Original story art and UI assets by ANZUELO
+
+## For developers
+
+The fast-start architecture, scene flow, theme system, task pattern, save data, and test commands live in [`docs/GAME.md`](docs/GAME.md). Also see [`docs/FOLDER_STRUCTURE.md`](docs/FOLDER_STRUCTURE.md), [`docs/UI_GUIDELINES.md`](docs/UI_GUIDELINES.md), and [`docs/SCREEN_TEARING.md`](docs/SCREEN_TEARING.md).
+
+```powershell
+# Regression checks
+& $env:GODOT_EXE --headless --path . --script res://tests/verify_foundation.gd
+& $env:GODOT_EXE --headless --path . --script res://tests/verify_settings.gd
+& $env:GODOT_EXE --headless --path . --script res://tests/verify_ui_shell.gd
+& $env:GODOT_EXE --headless --path . --script res://tests/verify_task_04.gd
+& $env:GODOT_EXE --headless --path . --script res://tests/verify_task_04_flow.gd
+```
