@@ -6,9 +6,40 @@ const ScriptWork := preload("res://addons/godot_ai/utils/script_work.gd")
 const PLUGIN_TREE := "res://addons/godot_ai"
 const SIDECARS := [".uid", ".import"]
 const OWNER_EXTENSIONS := ["gd", "cs", "gdshader", "gdshaderinc", "tscn", "tres", "scn", "res"]
+## Folders, owner-extension files and the mutation's own members: what the
+## owner scan, the member reads and the directory census work from.
 const MAX_ENTRIES := 10000
+## Every entry the walk lists, including assets and their `.import`/`.uid`
+## sidecars. Those are only listed and link-checked. Telemetry puts a walk of
+## 10,000 entries at about 1.4 s (2.3 s at the 90th percentile) and discovery
+## walks twice, so this is about what fits inside the deadline (#1120).
+const MAX_WALKED_ENTRIES := 50000
+## Share of the deadline the first walk may use. Revalidation walks the tree
+## again, so a slower first walk cannot finish in time; refusing then, with
+## what the walk found, beats running on to a bare expiry.
+const WALK_BUDGET_MSEC := DEADLINE_MSEC * 2 / 5
+## What a caller can do about a project that is too large to discover.
+const TOO_LARGE_ADVICE := "Put an empty .gdignore file in a folder that holds no game resources (hidden folders and .gdignore folders are not scanned), or make this change in the editor's FileSystem dock"
 const MAX_FILE_BYTES := 256 * 1024
 const MAX_TOTAL_BYTES := 64 * 1024 * 1024
+## An oversized script or text resource is streamed in pieces this large and
+## searched for the targets' names, so it is never held whole (#1120).
+const STREAM_CHUNK_BYTES := 64 * 1024
+## A streamed owner must have been written at least this long ago. The last
+## recheck before the disk effect compares size and modified time, and a
+## rewrite that keeps the size is invisible to it only when it lands in the
+## same modified-time unit as the file's previous write. Modified times are
+## whole seconds (two on FAT), so an ordinary save of an owner older than this
+## moves its modified time. A writer that restores the modified time is still
+## not seen; no file is locked (docs/TOOLS.md).
+const STREAM_SETTLE_SEC := 3
+## Bytes whose `String.to_lower()` form is ASCII: U+212A KELVIN SIGN -> "k" and
+## U+0130 -> "i". The full matcher lowercases the owner, so such a character
+## could complete a name the ASCII comparison below would miss. Their UTF-8
+## bytes, as the Latin-1 text the stream decodes to; either one fails closed.
+## They are looked for before that text is lowercased, which would turn the
+## second entry's first character into another one.
+const STREAM_AMBIGUOUS := ["\u00e2\u0084\u00aa", "\u00c4\u00b0"]
 const MAX_TARGETS := 256
 ## Container magic Godot writes for a compressed binary resource.
 const COMPRESSED_MAGIC := "RSCC"
@@ -32,10 +63,28 @@ var _bytes := 0
 var _directories: Dictionary = {}
 var _fingerprints: Dictionary = {}
 var _large_owners: Dictionary = {}
+## Instance copies of the two entry limits so a test can lower them.
+var _entry_limit := MAX_ENTRIES
+var _walk_limit := MAX_WALKED_ENTRIES
+var _walk_budget_msec := WALK_BUDGET_MSEC
+## The last walk's entry count and its entries per top-level folder.
+var _walked := 0
+## True during the first walk only; the revalidation walk has no time budget
+## of its own beyond the deadline.
+var _first_walk := false
+var _walk_folders: Dictionary = {}
+var _streamed_owners: Dictionary = {}
+## A deadline can expire during the first read, before an owner is recorded.
+var _started_stream := false
+var _stream_refusal := ""
+var _stream_match := ""
 var _anchors: Array[String] = []
 var _fault := ""
 var _fault_code := ""
 var _fault_sub_code := ""
+## Extra `error.data` for the recorded fault (#1120): which UID, where the
+## editor has it registered, and which owner uses it.
+var _fault_details: Dictionary = {}
 ## Why the last `_active()` check failed, so the fault reports what that check
 ## saw instead of re-reading the clock.
 var _stop_sub_code := ""
@@ -83,10 +132,15 @@ func run(params: Dictionary, operation: String, active: Callable = Callable()) -
 	_directories.clear()
 	_fingerprints.clear()
 	_large_owners.clear()
+	_streamed_owners.clear()
+	_started_stream = false
+	_stream_refusal = ""
+	_stream_match = ""
 	_anchors.clear()
 	_fault = ""
 	_fault_code = ""
 	_fault_sub_code = ""
+	_fault_details = {}
 	_stop_sub_code = ""
 	var result := await _run(params, operation)
 	_busy = false
@@ -131,7 +185,10 @@ func _run(params: Dictionary, operation: String) -> Dictionary:
 		return _fault_result()
 	_anchors.assign([source] if operation == "remove" else [source, destination])
 	var files: Array[String] = []
-	if not await _collect_tree("res://", files):
+	_first_walk = true
+	var listed := await _collect_tree("res://", files)
+	_first_walk = false
+	if not listed:
 		return _fault_result()
 	if directory and not _directories.has(source):
 		return _unchanged("Source directory was excluded or has noncanonical casing; nothing changed", Errors.MUTATION_SUB_SOURCE_EXCLUDED)
@@ -166,9 +223,14 @@ func _run(params: Dictionary, operation: String) -> Dictionary:
 			# owners, but not for scripts or text resources: those can refer to a
 			# target in ordinary strings the graph does not report. Fail closed.
 			if extension not in ["res", "scn"]:
-				_discovery_fault("Cannot safely read owner %s (exceeds %d bytes)" % [path, MAX_FILE_BYTES], Errors.DISCOVERY_SUB_OWNER_TOO_LARGE)
-				return _fault_result()
-			hits = await _large_owner_references(path, targets)
+				# An owner that names no target cannot refer to one, so it need
+				# not block the mutation (#1120). One that does is still refused.
+				# A removal ignores references inside what it removes, as below.
+				var removed: bool = operation == "remove" and targets.has(path)
+				if not await _large_text_owner_is_unrelated(path, targets, removed):
+					return _fault_result()
+			else:
+				hits = await _large_owner_references(path, targets)
 		else:
 			var content: Variant = await _read_bounded(path)
 			if content == null:
@@ -263,6 +325,8 @@ static func _frame_budget(gap_usec: int) -> int:
 func _collect_tree(root: String, files: Array[String]) -> bool:
 	var pending: Array[String] = [root]
 	var count := 0
+	_walked = 0
+	_walk_folders.clear()
 	while not pending.is_empty():
 		var path: String = pending.pop_back()
 		var dir := DirAccess.open(path)
@@ -293,19 +357,71 @@ func _collect_tree(root: String, files: Array[String]) -> bool:
 						pending.append(child)
 					else:
 						files.append(child)
-					count += 1
-					if count > MAX_ENTRIES:
-						_discovery_fault("Project discovery exceeds %d entries; nothing changed. Hidden folders and folders holding a .gdignore are not scanned" % MAX_ENTRIES, Errors.DISCOVERY_SUB_ENTRY_LIMIT)
+					_walked += 1
+					# A file directly under res:// belongs to the root, not to a
+					# folder named after it.
+					var top := name if path == "res://" and dir.current_is_dir() else path.trim_prefix("res://").get_slice("/", 0)
+					_walk_folders[top] = int(_walk_folders.get(top, 0)) + 1
+					# An asset or sidecar outside the mutation is listed for the
+					# census and the link check but holds no owner, so it does
+					# not use up the discovery limit.
+					if skipped or dir.current_is_dir() or child.get_extension().to_lower() in OWNER_EXTENSIONS or _anchored(child):
+						count += 1
+					if count > _entry_limit or _walked > _walk_limit:
+						var limit := "%d folders, scripts, scenes and resources" % _entry_limit if count > _entry_limit else "%d entries" % _walk_limit
+						_discovery_fault("Project discovery exceeds %s; nothing changed. %s. %s" % [limit, _most_entries(), TOO_LARGE_ADVICE], Errors.DISCOVERY_SUB_ENTRY_LIMIT)
 						dir.list_dir_end()
 						return false
 			if not await _yield_if_needed():
 				dir.list_dir_end()
 				return false
+			# Checked as the walk goes, so a project too large to list in the
+			# budget is refused then rather than when the listing ends.
+			if _walk_over_budget():
+				dir.list_dir_end()
+				return false
 			name = dir.get_next()
 		dir.list_dir_end()
+		# Also once per directory: an empty one never enters the loop above.
+		if _walk_over_budget():
+			return false
 		entries.sort()
 		_directories[path] = entries
 	return true
+
+
+## True for a mutation path, its sidecars and anything beneath it. Matched
+## without regard to case, like `_scanned`; the looser match only counts more.
+func _anchored(path: String) -> bool:
+	var lowered := path.to_lower()
+	for anchor: String in _anchors:
+		var base := anchor.to_lower()
+		if lowered == base or lowered.begins_with(base + "/"):
+			return true
+		for suffix: String in SIDECARS:
+			if lowered == base + suffix:
+				return true
+	return false
+
+
+## True, with the fault recorded, once the first walk has used its share of
+## the deadline. The revalidation walk is bounded by the deadline alone.
+func _walk_over_budget() -> bool:
+	if not _first_walk or Time.get_ticks_msec() - (_deadline - DEADLINE_MSEC) <= _walk_budget_msec:
+		return false
+	_discovery_fault("Listing the project passed %.0f s after %d entries, too slow to list it again for verification before the %d s limit; nothing changed. %s. %s" % [_walk_budget_msec / 1000.0, _walked, DEADLINE_MSEC / 1000, _most_entries(), TOO_LARGE_ADVICE], Errors.DISCOVERY_SUB_ENTRY_LIMIT)
+	return true
+
+
+## Names the top-level folder holding the most entries the walk has listed.
+## A walk that stopped at a limit has not seen the whole project, so this is
+## the largest so far, not necessarily the largest.
+func _most_entries() -> String:
+	var name := ""
+	for key: String in _walk_folders:
+		if int(_walk_folders[key]) > int(_walk_folders.get(name, 0)):
+			name = key
+	return "Most entries seen so far are under res://%s" % name
 
 
 ## Godot's EditorFileSystem neither imports nor tracks anything inside a hidden
@@ -336,6 +452,7 @@ func _read_bounded(path: String) -> Variant:
 		return null
 	if file.get_length() > MAX_FILE_BYTES:
 		_discovery_fault("Cannot safely read owner %s (exceeds %d bytes)" % [path, MAX_FILE_BYTES], Errors.DISCOVERY_SUB_OWNER_TOO_LARGE)
+		_fault_details["detail"] = "bounded_read"
 		return null
 	var bytes := PackedByteArray()
 	var length := file.get_length()
@@ -415,6 +532,133 @@ func _large_owner_references(path: String, targets: Dictionary) -> Array[Diction
 	return hits
 
 
+## The lowercase ASCII strings one of which every reference `_references` can
+## report must contain: a target's file name (an absolute or relative path
+## literal ends in it) or its `uid://` text. Empty when a name is not ASCII,
+## because the stream compares bytes and cannot fold other letters' case.
+## UIDs come first: a real reference usually holds both, and `name_match` should
+## mean that only the looser name was found (#1359). The owner's own UID is left
+## out: a scene's header holds it, and a move preserves it.
+func _stream_needles(owner: String, targets: Dictionary) -> PackedStringArray:
+	var uids := PackedStringArray()
+	var needles: Dictionary = {}
+	for target: String in targets:
+		var name := target.get_file().to_lower()
+		if name.is_empty() or name.to_utf8_buffer().size() != name.length():
+			return PackedStringArray()
+		needles[name] = true
+		var uid: int = targets[target].uid
+		if uid != ResourceUID.INVALID_ID and target != owner:
+			uids.append(ResourceUID.id_to_text(uid).to_lower())
+	uids.append_array(PackedStringArray(needles.keys()))
+	return uids
+
+
+## True when an owner over MAX_FILE_BYTES provably names no target, read in
+## STREAM_CHUNK_BYTES pieces. False with a fault otherwise: the owner names a
+## target (or might), it cannot be read, or the request stopped. An owner that
+## is itself `removed` is only fingerprinted, whatever it names.
+func _large_text_owner_is_unrelated(path: String, targets: Dictionary, removed: bool) -> bool:
+	var too_large := "Cannot safely read owner %s (exceeds %d bytes)" % [path, MAX_FILE_BYTES]
+	var may_refer := "Cannot safely read owner %s (exceeds %d bytes and may refer to the target)" % [path, MAX_FILE_BYTES]
+	var needles := PackedStringArray() if removed else _stream_needles(path, targets)
+	if needles.is_empty() and not removed:
+		_discovery_fault(too_large, Errors.DISCOVERY_SUB_OWNER_TOO_LARGE)
+		_fault_details["detail"] = "non_ascii_target" if not targets.is_empty() else "no_targets"
+		return false
+	var keep := 2
+	for needle in needles:
+		keep = maxi(keep, needle.length() - 1)
+	var modified := FileAccess.get_modified_time(path)
+	if Time.get_unix_time_from_system() - modified < STREAM_SETTLE_SEC:
+		_discovery_fault("Owner %s was written moments ago; retry in a few seconds" % path, Errors.DISCOVERY_SUB_CHANGED)
+		return false
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		_discovery_fault("Cannot safely read owner %s (unreadable)" % path, Errors.DISCOVERY_SUB_OWNER_UNREADABLE)
+		return false
+	var length := file.get_length()
+	var digest := HashingContext.new()
+	digest.start(HashingContext.HASH_SHA256)
+	var cleared := await _stream_names_no_target(file, length, needles, keep, digest)
+	# Close before returning on every path: the caller's continuation can run
+	# before this frame is released, and Windows refuses to replace or move a
+	# file that still has an open handle.
+	file.close()
+	if not cleared:
+		if _fault.is_empty():
+			_discovery_fault(may_refer, Errors.DISCOVERY_SUB_OWNER_TOO_LARGE)
+			# In a folder, a match on a sibling target is not the owner's own.
+			var own_match := targets.has(path) and _stream_match == path.get_file().to_lower()
+			_fault_details["detail"] = "self_match" if own_match else _stream_refusal
+		return false
+	# Rechecked by `_large_owners_unchanged`: by content, then by size and
+	# modified time once nothing can suspend before the disk effect.
+	_streamed_owners[path] = {"modified": modified, "size": length, "digest": digest.finish()}
+	return true
+
+
+## False when a piece names a target or might, with no fault, and when the read
+## fails or the request stops, with that fault recorded. With no needles the
+## file is only read and digested.
+func _stream_names_no_target(file: FileAccess, length: int, needles: PackedStringArray, keep: int, digest: HashingContext) -> bool:
+	_started_stream = true
+	# UIDs precede filenames in needles. After a loose hit only the UID
+	# prefix can improve the diagnosis, even in a later chunk.
+	var name_match := ""
+	var has_uids := not needles.is_empty() and needles[0].begins_with("uid://")
+	var tail := ""
+	var raw_tail := ""
+	while file.get_position() < length:
+		var part := file.get_buffer(mini(STREAM_CHUNK_BYTES, length - file.get_position()))
+		if part.is_empty():
+			_discovery_fault("Short read while inspecting %s" % file.get_path(), Errors.DISCOVERY_SUB_OWNER_UNREADABLE)
+			return false
+		digest.update(part)
+		if needles.is_empty():
+			if not await _yield_if_needed():
+				return false
+			continue
+		# Latin-1 keeps every ASCII byte in place, so a piece boundary inside a
+		# multi-byte character cannot hide or invent an ASCII match. A NUL would
+		# end the decoded text early; no script or text resource contains one.
+		if part.find(0) >= 0:
+			_stream_refusal = "nul_byte"
+			return false
+		var decoded := part.get_string_from_ascii()
+		var raw := raw_tail + decoded
+		for ambiguous: String in STREAM_AMBIGUOUS:
+			if raw.contains(ambiguous):
+				_stream_refusal = "ambiguous_character"
+				return false
+		raw_tail = raw.right(2)
+		var text := tail + decoded.to_lower()
+		var checked := 0
+		for needle in needles:
+			if not name_match.is_empty() and not needle.begins_with("uid://"):
+				break
+			if text.contains(needle):
+				if needle.begins_with("uid://"):
+					_stream_match = needle
+					_stream_refusal = "uid_match"
+					return false
+				name_match = needle
+				break
+			checked += 1
+			if checked % 32 == 0 and not await _yield_if_needed():
+				return false
+		if not has_uids and not name_match.is_empty():
+			break
+		tail = text.right(keep)
+		if not await _yield_if_needed():
+			return false
+	if not name_match.is_empty():
+		_stream_match = name_match
+		_stream_refusal = "name_match"
+		return false
+	return true
+
+
 func _binary_references(path: String, bytes: PackedByteArray, targets: Dictionary) -> Array[Dictionary]:
 	var hits: Array[Dictionary] = []
 	var payload: Variant = _binary_scan_bytes(path, bytes)
@@ -439,7 +683,7 @@ func _binary_references(path: String, bytes: PackedByteArray, targets: Dictionar
 			hits.append({"path": target, "kind": "path", "via": "binary_resource"})
 		elif uses_uid:
 			if not ResourceUID.has_id(uid) or ResourceUID.get_id_path(uid) != target:
-				_discovery_fault("UID mapping is not authoritative for %s" % target, Errors.DISCOVERY_SUB_UID_UNRESOLVED)
+				_uid_fault(target, uid, path)
 				return hits
 			hits.append({"path": target, "kind": "uid"})
 	return hits
@@ -569,7 +813,7 @@ func _references(path: String, bytes: PackedByteArray, targets: Dictionary) -> A
 			uses_uid = true
 		if uses_uid:
 			if not ResourceUID.has_id(uid) or ResourceUID.get_id_path(uid) != target:
-				_discovery_fault("UID mapping is not authoritative for %s" % target, Errors.DISCOVERY_SUB_UID_UNRESOLVED)
+				_uid_fault(target, uid, path)
 				return hits
 			hits.append({"path": target, "kind": "uid"})
 	return hits
@@ -585,7 +829,10 @@ func _editor_state_guard(targets: Dictionary) -> Dictionary:
 	for target: String in targets:
 		var uid: int = targets[target].uid
 		if uid != ResourceUID.INVALID_ID and (not ResourceUID.has_id(uid) or ResourceUID.get_id_path(uid) != target):
-			return _unchanged("UID mapping is no longer authoritative for %s; nothing changed" % target, Errors.MUTATION_SUB_UID_NOT_AUTHORITATIVE)
+			var state := _uid_state(target, uid)
+			if not state.has("mapped_path"):
+				return _unchanged("%s; nothing changed" % _uid_unknown_message(state), Errors.MUTATION_SUB_UID_UNKNOWN, state)
+			return _unchanged("%s; nothing changed" % _uid_elsewhere_message(state), Errors.MUTATION_SUB_UID_NOT_AUTHORITATIVE, state)
 	return {}
 
 
@@ -633,7 +880,45 @@ func _large_owners_unchanged() -> bool:
 			if _fault.is_empty():
 				_discovery_fault("Owner changed during discovery: %s" % path, Errors.DISCOVERY_SUB_CHANGED)
 			return false
+	# No file is locked, here or for any other owner, so revalidation catches
+	# most saves made while discovery runs but not all: one can land after an
+	# owner's re-read, restore a modified time, or race the disk effect
+	# (docs/TOOLS.md).
+	# Streamed owners: compare content first, which yields, then size and
+	# modified time in one pass with no suspension. A save that lands during a
+	# yield above would otherwise go unseen, and nothing suspends between this
+	# pass and the disk effect.
+	for path: String in _streamed_owners:
+		if not await _streamed_owner_content_unchanged(path, _streamed_owners[path]):
+			if _fault.is_empty():
+				_discovery_fault("Owner changed during discovery: %s" % path, Errors.DISCOVERY_SUB_CHANGED)
+			return false
+	for path: String in _streamed_owners:
+		var original: Dictionary = _streamed_owners[path]
+		var size := _file_length(path) if FileAccess.file_exists(path) else -1
+		if size != int(original.size) or FileAccess.get_modified_time(path) != int(original.modified):
+			if _fault.is_empty():
+				_discovery_fault("Owner changed during discovery: %s" % path, Errors.DISCOVERY_SUB_CHANGED)
+			return false
 	return true
+
+
+## Reads a streamed owner again in pieces and compares its SHA-256, so a
+## rewrite made between the scan and this read is seen even if it keeps the
+## size and the modified second. A write to a piece this read has already
+## passed is not.
+func _streamed_owner_content_unchanged(path: String, original: Dictionary) -> bool:
+	if not FileAccess.file_exists(path):
+		return false
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return false
+	var length := file.get_length()
+	var digest := HashingContext.new()
+	digest.start(HashingContext.HASH_SHA256)
+	var read := length == int(original.size) and await _stream_names_no_target(file, length, PackedStringArray(), 2, digest)
+	file.close()
+	return read and digest.finish() == original.digest
 
 
 func _large_owner_unchanged(path: String, original: Dictionary) -> bool:
@@ -777,7 +1062,36 @@ static func _is_sidecar(path: String) -> bool:
 	return path.ends_with(".uid") or path.ends_with(".import")
 
 
+## What the editor's UID cache holds for a target's UID. `mapped_path` is
+## present only when the cache maps the UID, to a path other than the target.
+static func _uid_state(target: String, uid: int) -> Dictionary:
+	var state := {"target": target, "uid": ResourceUID.id_to_text(uid)}
+	if ResourceUID.has_id(uid):
+		state["mapped_path"] = ResourceUID.get_id_path(uid)
+	return state
+
+
+static func _uid_unknown_message(state: Dictionary) -> String:
+	return "The editor has no record of UID %s for %s; run filesystem_manage(op=\"scan\") and retry, and restart the editor if it persists" % [state.uid, state.target]
+
+
+static func _uid_elsewhere_message(state: Dictionary) -> String:
+	return "UID %s of %s is registered to %s: two files share that UID, or the file was moved or renamed outside the editor" % [state.uid, state.target, state.mapped_path]
+
+
+## An owner refers to a target by a UID the cache does not map to it. The
+## sub-code says whether the cache has no entry or maps the UID elsewhere, and
+## `error.data` carries the UID, that other path and the owner (#1120).
+func _uid_fault(target: String, uid: int, owner: String) -> void:
+	var state := _uid_state(target, uid)
+	var unknown := not state.has("mapped_path")
+	var message := _uid_unknown_message(state) if unknown else _uid_elsewhere_message(state)
+	_discovery_fault("%s (referenced by %s)" % [message, owner], Errors.DISCOVERY_SUB_UID_UNKNOWN if unknown else Errors.DISCOVERY_SUB_UID_UNRESOLVED)
+	_fault_details = state.merged({"owner": owner})
+
+
 func _set_fault(message: String, code: String = "", sub_code: String = "") -> void:
+	_fault_details = {}
 	_fault = message
 	_fault_code = code
 	_fault_sub_code = sub_code
@@ -796,6 +1110,8 @@ func _discovery_fault(message: String, sub_code: String) -> void:
 func _expiry_fault(message: String) -> void:
 	var cancelled := _stop_sub_code == Errors.DISCOVERY_SUB_CANCELLED
 	_discovery_fault(message, Errors.DISCOVERY_SUB_CANCELLED if cancelled else Errors.DISCOVERY_SUB_EXPIRED)
+	if not cancelled:
+		_fault_details["detail"] = "stream_started" if _started_stream else "no_stream"
 
 
 ## A request refusal found by a helper: `_fault_result()` returns it through
@@ -806,7 +1122,7 @@ func _refusal_fault(message: String, sub_code: String) -> void:
 
 func _fault_result() -> Dictionary:
 	if _fault_code == Errors.FILESYSTEM_DISCOVERY_FAILED:
-		return _failure(_fault, "unchanged", {"sub_code": _fault_sub_code}, _fault_code)
+		return _failure(_fault, "unchanged", _fault_details.merged({"sub_code": _fault_sub_code}, true), _fault_code)
 	return _unchanged(_fault, _fault_sub_code)
 
 
